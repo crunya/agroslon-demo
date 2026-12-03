@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Рабочий кабинет сельхозпредприятия АгроСлон"><title>АгроСлон — кабинет хозяйства</title>
+<style>
+:root{--dark:#102e25;--green:#216944;--lime:#d7edb6;--ink:#17281f;--muted:#51685b;--line:#dfe7db;--paper:#f6f8f3}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9d6824;outline-offset:3px}button{border:0;border-radius:9px;padding:.65rem .95rem;background:#e7efe2;color:var(--dark);font-weight:650}button:hover{filter:brightness(.94)}button.primary{background:var(--green);color:white}button.link{background:none;color:var(--green);padding:.45rem}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.85rem,4vw,3rem);line-height:1.13;letter-spacing:-.035em}h2{font-size:1.28rem}h3{font-size:1.02rem}small,.muted{color:var(--muted)}small{font-size:.84rem}strong.brand{font-size:1.85rem;letter-spacing:-.07em;color:inherit}strong.brand span{color:#a4ce78}.login{min-height:100vh;display:grid;grid-template-columns:1.03fr 1fr}.intro{background:var(--dark);color:#fff;padding:clamp(28px,5vw,76px);display:flex;flex-direction:column;justify-content:space-between;gap:36px}.intro h1{font-size:clamp(2.1rem,4.6vw,4.8rem);margin-bottom:20px}.intro p{color:#d7e7d9;max-width:34ch}.loginright{display:grid;place-items:center;padding:28px;background:#fbfcf9}.access{width:min(100%,430px);background:var(--lime);padding:clamp(23px,4vw,44px);border-radius:26px}.access h2{font-size:2rem;letter-spacing:-.05em}.access p{margin:12px 0 24px}.access button{width:100%}.aside{background:linear-gradient(155deg,#225e42,var(--dark) 70%);color:#edf5ec;padding:23px 15px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px}.aside .brand{padding:0 10px}.shell{display:grid;grid-template-columns:214px minmax(0,1fr);min-height:100vh}.aside nav{display:grid;gap:4px}.aside button{background:none;color:inherit;text-align:left;font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:10px}.aside button[aria-current=page],.aside button:hover{background:#ffffff20}.navicon{display:inline-grid;place-items:center;width:23px;color:#bce59d}.aside footer{margin-top:auto;display:grid;gap:4px}.top{background:#fff;padding:15px clamp(14px,3vw,36px);display:flex;gap:18px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.farm,.profile{line-height:1.25}.profile{display:flex;align-items:center;gap:9px}.avatar{border-radius:50%;background:#e5efdc;color:var(--green);padding:9px;font-weight:750}.search{display:flex;align-items:center;gap:5px;flex:0 1 345px}.search input{background:#edf3ea;border:0;border-radius:100px;padding:10px 15px}.search button{flex:none}.content{max-width:1450px;margin:auto;padding:26px clamp(16px,3vw,42px) 45px}.hero{color:white;background:linear-gradient(90deg,#103924,#153d24a8 55%,#163d2460),var(--hero,url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCABWAwEDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDwiOHZGq46titoWgCjiqNwAk0I7A5rRW486NghyRXzFKSSszw0ysUUEimzQfuSwHaprSBpGYHqauywj7Ex74rRTumwucU7OZNg/iOKtpaNbpBG5+eaQHH+yP8A69TWdkbm6A6BTkn0A61ZY/atTjbGFH3R6DtXNCV1dk3NNrYEdKrta47VsR2k7LnynwPUVXuMRgg8H0NdkpJK7LZzt3H8+KzrteQK2pE3yE4+lQtpUkiPKVPAzXnwm6k21sTczra2yo4rVtbTLdO9SWVrlV4q6oFvIdw4rCnWTragmUbm3A+XFUBAUJwK0ZpTJOCB8opyxbznFbYmrG/NF6oGzNMTSnaBxTLyxMMO7FbcUAR844qe9t1ks3HtWmHftI819QOPsX2PtPQ1rqofisRV2tn0Na1nIS4z0NVKpyoVxhiAlNSCDFSyRkOakj+bg9a541rXTHcz4LUNLcQDqh3r/ut/gaSezaIZxVqdvsV1bXhBMaN5cv8AuNW9eWipAWwDt7jv71raM48wHLfZWjZQ64JGadJaHGcVpXil7mP/AHRVtLXcvSuOpU5XdbAc15GD0rRs7fcBxVi4sihzinWXyPg100Jpu4JlgWnHSobm3CwSH0FawA21Rv8A/j0nI7Afzru51sNs56xteMEfeJP60t0FtSAx5PIUda0JcWVvE/AdkG3Pqef61mQwGWRpZMsT8xLdT6fma5Iztcm4QQiSZSVwccjOa37ey3KOKzbaPEyk9zXXWUAZRW+Gkp3KiZTWIVelYeo22yRZAOAdprr9SdLWIk8Vz6ul4roej8fStKyTXKDfQzDAcZHenRWnmTRr2zk1ct4y0RVh8ynBqzaop3v324ryqcvfsybmTNDiRiOuc0iN8pQcswJJq5PHiRj7VDZIJHmb+6AB+J/+tWqqNOQ7lR4dsTt6KavR2GyJFI+6oFT/AGXzGSLH3nVfzNa88AGeOK2wnvRcmNHK31uFjNZQSuhul86RlHQVjzQmN8YpxqJyaFcZa2vzSTsPljGF/wB7/wCtTxH5kOR0Iq7qSfYbBYB/rOh92PX/AA/Ck062d40Qqfm+6T3pp87E2VLWIlcjqKjiTzrtnHMcHyr7t/nmtG7hbS7a4DgeanG0c/Meg+tMjtxaxpD1dBlz6uev+H4VnflTY7laeM/al/2o/wCRqzIPtEUZHXqfr0omX9/bN7las20Bjefj5RjP0P8A9cVEallbyC5WaHoKttamONFPXvVm2thLcxr2J5qzcrvukQetKlK0XJjOYigL5A6k1YijBBC8qp6+pqdo2gQwAfv3J3/7Pt+Hf8qnt4lS2ZuwNWvi5SbmdeMSBH+dRJCasiMyOWPerSW+FJPQCpq1bsLmcIS0iqO5q3EuGc9hxT4Uw7OR90E00ny4Se7OBRGWgXM6e2Ku6+hqBVyF/Kug1G0K3D+/P51jeVgyDuDkVUJ3TQyBkIq49qZbEyj+Blb9aj2blzWrp6iTSr9D1RC1F9UBi3KlQrejYqC8ja5mt2HPm4U/XpWjexZtp/VcNVbS3VplVxkI4cexrWlL3b9gLFzHgtjoDgVW8ssAK1LuLanIqrt2xu/90VhB3C5npGZWlq1bxM0DYPBqTTId29j61etrbAmX+6c49quU7Noa1MqKMhyKaBhD7Vq/ZAkzSNxEBk47nsKpg+QxkIB2HPPTNC1SfckY9u8cLj/low+b2HpVaRN6Rv8AxNxWrAnncHktVIBfMZhzGmQv0Hf86FO7fkO5csLctI5HSNREP5n9TVfUbzDSCM58nC5Hdz0H4dar2Wqtb2N0i5+0SPlT/dB6n/PrTYID9tjt8ZW1Uyyf7/8A+vaK69lYq5FcWzLGSASIQAT/ADP51Np4Esixkj94NoPv2roNKsVu45om581Cp/GuWtt8UjRnIkibH4g1jF8y5ibmqo+zq7vxt4I9/Ss/UCzMpbqVya0dRlXUNTEMQxGuHk92xz+tUdS+a4l9AcUdbAQIC0S/lViCBp7iONe5x+FRwYEGT/Cc10ul2cQ02LUYju2qwf2PenytsaOesbc3Xmw5+dMlabE728uDkMDgiptHfZeo56McH8asXsHmzyoOJk5H+0KzlK0rCFR/NnRh3rW8tgBXP203lyKT1BrqyUlgWRDlSK1pyte40zlNUh23D+hGas6JCXXcPXFWtYtSEhmxw+V/EUeFWBuZYD1+8KKbTkCKmpxFb1wfQVXjGGyeAK19eiA1Fsf3RWZJGDFICMgjmspu0xX1JIruS4by7OMysOrnhV/Goruxlg3tcP5kkqFR6A4zx+VdPo1un2dAigDHYVT8QRhb22Qdo3c/yrrmrR5iulzmraUzW6DrsGKanIJpsP8Ao0tzF6dPxqwqYiHvXPPv3JK8aku59Bit/RrZmhD46Eism1i3Qs+PvNXb+HbLfpqtjqx/nV09Ztdi+pg6wjLCMisXT4i0jOeETkmuu8SWpWNVAyx4ArnJYxCi2kfJHMhHc+lXUfK7sTK00jXU24/dHAHoKkCCNGkfiNBk+/tVmC1JIUDLE1VuFbU9Sh0y1ORu+Zh3Pc/hXNC9SQir/az/APPNfyortv8AhC7L+4350V0+wXYdjP1dmjudpBA2grkdQe9X9AT5/m6NWj4q0ucWNtPPhZbbEbqTk4Y8c+mf51BZLHbWkcjZDlht+lcNCoqlnEhqzNARCKce9NkbdC8ajLE7QBUd3cZkjZec1LaQSCQKBm5mbCj+7k/zrSVZRvcLkElgunWLKCDNOcEjso6/rxWdYQ7tRz/dKiug1ZE+0FE/1cX7tT6gd/xOTWZpabY57kj7qvJ+QNRGalKy2RPUjfVLli5Ny+Mmqxla4YlnLH1NZSXO/AzW+tgIrSF0bcXGW9q5qtWdveZTbe5Y0vTDdPux8o6V1f8AYipYTErwEP8AKrPhjTAbaI46jNXvEt0lvGNOhwZXAMpH8I7D6mvUoKNHDe0l2K2Vzg7ay2hRimX1mcjjqa37e1yw4ourTc6AjgDNfKxrrmbElocuLDC5IpFhxW9PAAMAVnPCUJ44rajVUpLn2EQLCCKgunKQOParR+XpUVwglQg12RqewqWi9GByBiyx471btY9rCrDWwWXFSpGFcYr0K0b0+ZCJdm9+lWdO0ubULryoR05Zj0UVGmARmr9nfTWS3EcBCmcAFu4A9K86nKLn7+w/Uzb6y3me0bHzZTPv2P51Y0a7N/4bZH/4+bQiCQHrj+E/zH4U+/jxIrdCyg1lwTLpniZlchbTUkXd6At3/Bwa6MLLnhKKAt6uPsr2znoy/wAq0bBluY1xipPEGnLNFCjsEkjQ5B+tY/h24Mdy0LNnB4rGpBvDqQI3prDeh4rBubcwPkDpXexW4kQHFZGqWCQxyTuoKRguQe+K4sJiWp8ncpq5z8ExkUCk1FdmnTn1IFPiEs9wXfmSQ7mPuak11fK0wDuxP6D/AOvXrUW3V9CGYt4jXNyhb/VxxIF+m0Glni+zqkX8fDv7E9B+A/ma2LSBW06zu3QMohTIPRmBIC/pk+wrHnYvKSxyxOST3NTBuUmgLNvDuANdHZzCOIE9qx7GPIAqxcho0IHQ1lRxLo1GgRma5em6mKqfkWsmF5PNSOIne7BRj1NWJQfmz1q54asvtGqGYj5LVDIf97ov6nP4V6CqaOcgLssAgv3UfckGQfUjg/4/jS2tpsWUAZIOa072waWBfLXMqsGX69MU2xIk2P2J2tXixrN2qeYHPaw4giH95uKPD8BezeQ/8tJDj6Af/Xq94l05/DscF7e26zzTlltkbmKPB+8/95u4Xp6+lXdNSR9PtJJmLzSRCR2PcsS39RXpYv8Ad0nJ7sHoQ2sP+mQk9FLyH8FwP1YUuoT7UKJ941YaJo4ZWHB2pGPxJY/ooqmYT1PNYRxHs6Sgt3qNu2hTtrMuwUDJNPfTkiuPOYZWDDfVv4R/X8K39KtAsTysMk8KKyfEVwtuzQrjEALOR3fv+XSlSbS5uotkcnre6X58khTgf1NaWlzTTwWaiQ+XExODztAGT/KptQ0w/YoTjnywT9cUzw+Bb6XezyDAjPlgn8z+gH5131U6MLAMmjN1qAVhuS0X7XN/vHhAfx5/CoFUljnk9zWpo+yTS5nlkUT6gzTsO/GRGv6E/jUFvbF36Vxznyrl7fn1CxFc2bCyjueyTov55FWpQIYmJHLoE/EMCK6LU9M8vwVdTBfmikjk/AOP8aztQtNthFKVwSgYD27fpVTi4qL8hvQg0mMyXLkAkonb1qO8kW1eRgwM69WHIi+nq38qLF5kSZYm2eaMMw64+ta+maCLi1lvZlxbojeShH+sbH3z7elFKenLFa/kCOYgjxA8hHzN+g9Kdg/Y1UfxNzUsK5sSaekeYohjtmslU5W2SiCG3z2qzdw+RCifxN8x+lamnaeZpETHHUn0FZWsXIlmmdPu52IPbpURbnqMpxLuiY/3m/QU1IhNNbqfujMh+lTzL5VvHCv+sf5R/U04JtMzj7oIjB9lHP611T9yAF+/iEojkHVkH6cVzcibbo8dcV09v+/0xG7xuUP481hXUWJyfSsKM7SaYyvd232a5K4+RxuWp9NcRi7jY4EsLL+OOK2J9OOo6ajxjMyDK+/tWBbfNMgIxzgg9q0hUUrrqgJnh89ZYwOZF2ge5HFY2nrJBdXEG0GTBU455HPH4iugDgNJL91YkJz6FR/9aszwiPtOtWby4xJOA24+vWtqN+WQ0ae37bZKyjLbdwx/KsmZiYGQDBJ5rZ0Ui2uHtZOfJfjP909KznH2iad1XC72wB9a0oWd79By1Vyawi8qy3kfebir0ACXqqSCGOxwOxx0/Wn6VslCpKMqmSoA6n0obTG06wWSYN9vnczTAn7gPQY/n9ayq0pK8xIS6jiluYrYbvKhOZGXvjk4P4YrGuoMo4AxvXI/EZrXsHDwXx7rER+ZFQXkXlxWkmMhkUH3pVK15JJbCZm2IkMW5TjI2D6n/wCtT0hQRSF+ITlePSr8kS26tHH92EbQfVj1P+fSma/GlhpFpbAf6Rcgyse6xg4H5kH8BVR96VkBzFkUS5RmH7qPMhB7gc/4VpaPE32Ca7k5kvJSAT3VeSfxY/pWScRWNxK3WVhCn/oTfoAPxrespRNp1igUKIYtmB65JJ/EmuqrLlpvzK6HQaDhJuehrC16xGm63e3eP3DKJE9DIe35gmtrT8qVIyT2ArJ8SXi32rrbsc2tgP3hHRn7j88L+FcmGm9V0QkQ6TbeVEHfmaUeY+ew7D8azrobvMY9yTW7a7vIkdx87DzW9hj5R+XP41j3CbbcH1rSL11F1Lnh7STqqzIfuBSP+BEcU7wreNDbatZSggrA77T2ZRg/59q6zwLZAaO0mPmeQ8/SsvXNIOka7e38a4tr20lzjosnAYfjkH863jNJ2Lsc1YpsdPar2obswXcKs8iNtZFGSQfao9Oj33EK+rCtXXbSeOIiCYxW8i8JENuWHXc3U1yVpJVUmQjNutNMk48oYZxkL6H0NLp1yyExvkYOGU9jUvhmcSzxxvw6NwKteJrdLXV2ljGA/wB8D+dJ3XuMZq6vapJ4eEi8mN1b8+P61xcFxLYXu+ADzD8ozXV2d20unT2jcrImFPv2rlb1TDMjkYIPI9K0p1E2gNO6hZHVnYtJIoZmPc1WmX9zJ9K0b350t3/vJVG5G20mPotRJ+/p3E9za0K4CwLk+1Ra1iTWJh/zzgVfz5qhoJea4giXPzMBV69cTavqjr90TiMfRRXXXnanYroc/qlsYZoJcYEg25+lVmn2+YndVyPx4ra8SqAFhXrBErH6k5P865uSVf7Qs933XIB/PiphG6SfT/hxpanRwW2y1RMfdwDXonhSz3aLE2OrN/OuNih/0d2PZ69H0CSHTfCkF1OQsSIXJ9eajAy5qkmxx1ZyXi6VLIgDBmPCD0965O3tsLublm5Jq9qU8uq6k93N91xuUf3V7CpYwsUTXDpvRDgJnG9vT2HcnsKzrVXVnaBL1MvVrsaVaAJzd3Awijqq+v1NU9O1KHwnbySbVn1ucYKHlbZfRj/ePoOnfFZOo6o815LPHL5k7HmcdF9k/wAfyqkkSxJ5koJHUJ3b3PtXfRpqnG3Ua0N7/hN9b/5+l/79Cisb+0T/AM8rf/v3RWvvBqfSR08eINKvNOcKL4IY4y3c9l/PGDXnGuK9tdiywA1uBGwH94df1zXoGh351C2stSjGJ1ItrtR2kAyGP+8vP1Brf8R+DbfUVk8Q2kHmX0MWZ7dOj4/5aAdyB1HfrXx+DxTws3Rqrfb/AC+fQfLzI80t7f7JbxPOP9JI+VT/AAj1PvWtocX76S7IObaJpsn1PyoPxJz+Armr/UFnnYFmZOsrJycdlHueld7a2Daf4VhaXH2nUJfNkA7Kg4X6Atj8K7fes60+mq/T8bEWOT1P91A5B6Lj8TVe8H2DwvqMvQ+SsQ+rsB/IGr+sQfLbx/xSMCf51neMWEXh6O3Gd9xcKSP9lFP9WrbLleF2KMdTjtJhe8uVReld1bgRWMat1PSs3wjpOIWlI+ZvlFdNDpv2y9IJCWtuMu56ADrXLiZOrW9lAbR0tlqkeh6FHcMAZ3G2JD/E1ZdlbyXAe5mJZ5CSWPc96xrWSbxRr6R26t9njPlQRj09a9FuNMS0C28eCsY2k+p7mqzjEyoUo4dPYdmzEgtepxVO8Ko7e1dI8Agtyxrh9Qu9zkKeprwMOpVHoU1ZDv8AWkntVe7jiSMrljOCNw7AEZA+vQ1YWVLGwmvJV3xwAHZ/z0c8Kn4n9AappbSIipM2+cktK3q55b9ePwr1qdDlhzS66L9X+n39ibFNo8lQOuasXdn5cCyj8adCge729ga2b+2/0FhjqK0ltr0EkcLcqGO4daqq2GqSZjHOY29ae1o20Oo4r2aDvT5WHKOBVsAsFPqa0YbTmM5DFvSsN42zXZaJZiaK1K8jbzx3rzMRF0othbRmXrMJjeI9ttYfiiy8zRdOvVGGiklhbHXHysP5mu78T6dsWAY5IJ/Cs2TSTqHhW/QKS9tNFOAB2IZD/MVnl9bZ+T/zBLWxzWq6jJqlhpd+ASz2/ky4/wCeiHBP4gqfxrD0++8q/VumTWzoMTQJf6XMOARPGD2xwf0I/wC+aoaporRTedECOc4r0ZuLlyPZrQaj0PWNEkFzboc5yKpeNT9n0mOBf9bezLCv0zk/0/Oq3gW5MsaRMfmp+uyf2t470+wT5oLA4bH94fM36gD8K8HDUnDFylLaCb+7YuOxCumeRcycd8CsPxRhoQFwVEb/AM8f0rvdetzZWrSJxNJ8kf8AvHv+Aya4jxDZGKJIR/BbAfmM/wBa9PAVuej7R9dP8zGxa0i3Wfwfpz4OVaVf5H+tcrPEUuSPeu78JweZ4OhXus7j81X/AArnNTsjHdnjvUUK3LiZRKaI7NsEVrzQCWDI9Kz4LYhuK2rFd6lD1rLGpwnzIVjjL6AxueK6nwrpxj0YzFcPeSkj/cXgfruqDU9KeVwsa5djhR6k9K7uLS1skitk/wBXaRrED6kDk/icmivjOXCNdXoFjldchmGnXYtomkmZfKRV9W+X+WT+FZGmK1jdyWbyLIoRXSRQdrAjnGeoBBGfauj1y4FnbIhcgTZkcL1KjgD8TurlIpZpdQiupRtDHYqjoi9gKIJugqVul/m9fysPyOie3XWotR0S7IMd6C1u5/5YzY+Rh9TwfrUUdtsjMY58tVjH4AD+lXfsjl4pEOJI+AR+lWbK32gyuDiMtK2e4Az/AErnrYuUqMact0/6/UVmzGu49sSr/fkdvwXCD/0E1QkXHFa14jCXyz1hRYz9cZb/AMeJrPaMs9bVdKjj20+7QJLU04mFnZNcdoFGwernp+XX8q4TWdzRlSSWldV/M8/1rvY7dbu4tbCTOwKS4XqXYcf+yiuN1O3LX9mh4xvlI+gx/M12YfWpGLC13c07NP7QIgAyxIUCsXxZ5OmWcWm2ku9WO9nxjez8/ljbXQ6NpzyLDCdyy35xu6bIf4m/EA/gPeuH8S3T32q3E8akxxBpMAfdHbP0GBXp16ntaigun5j5eh0OiWW6ylmxiOBNq57sRx+Q5/KtWys1aGOYDh1BH5Vfjhhj8Jaa9uCIpbRZST1LsPmP55/ACq+iuX0aH+8hZPyNebhrVak0+jG1bQ6v7HBe+GpLKVtqT4DEddoYE/yrA8QxBrdiAFB6KOigdBV+ESkRI2QpGQD6HvUWuQbomHoMUsbjY3VGPQT1Oc02FSPnXK5GR610V1qJltzCo6rjjoKyNOhLpgDqatvEQG/3T/KuL284ScYvcEjlY122LfU/zrQtbfcI/ZRVQIfsX1b+tdRpGlvd3MNug5bA+g71pUk9lu2SokF2RpeivN0muj5Ufrjua4yUhriFOw+Y103i26F1rLW0J/0ayHlJjuf4j/SuPLtLdTlf9wV3U6fK1D+X8ymtTRtf31w9w33IlLD6Af41qSae1vpFsGH7yQbm+p5P86dY6TJ/Zw+XAnlWAH1/ib+n5102r2qKrbxiOJOfp6fieKjFStKMfmFjA0W2J0+8Q9chwPp1/mKw9QjxcEV02lM3/CQtpxxuETRvjp5hG4j8Dgf8BrI1W3IuAcdairH2VflfYLFjwzcrJvtz99OR9KoeLdIOm3Md9CuIJzhvRW9fxrPsbltO16FjwjEA/Q13vjCFH8P+W44bnPpWVdujiYTW09/6/EdrHnt2wTw5fzj708oiX8eT+gqTwXbbLvTpQMuLwcewTP8AM1T1Kwu7CSbTLg5+yTMGx0J6Z/Kul8G2xSawyP8Al4JJ9vlH9a7a0vZ0HyjSMDUrgW1wl0DjcrI38x+tT6DamWwaQgkZ61n+I1Ma+V6vj8q6PwIPtVnc2hA3LiQfTof6VVS8MG5r+lcSV0S2cCQSZx15qxZq2r31y7/N5qNAgP06/niqVxIyl0XuSoNauhxNH5bAcqRXLVqVIULye7BI5WIPatdqw5aP+RFaEsP2jRF+bdLAdjAfw5+YCtu60yG68QT2yYMUjMFP15x+fFc94bmYW90LkNsn3bsD+LqD+dPnUo8y6WCwyxzO0QC75HcbVPQk9CfYVl+JLoXl9PKp/djEUf8AuKMD+WfxrfixbWEso4lgDIo936H8ATXNXFuZZIYscHGfaumi7y0FYyLiHzdQsLEHHloHf2LfMf0CirehTHbcQN96Ft+PYmqunztPe6hqH94+Wmf9o9voo/WpYWFjrMNw4P2eXKSY9CP8cV3VldOHl+JpKPQ61LwadYXF8esICxZ7yN938uW/CuZ0m2N/eLCxPlqfNnc+wz+gzV7xR50F1a6HGN09rzMB3uGALD/gA2r9Q1aMemf2RoroObi7YQ7u5B5Y/pj8a53FUYqn1f8AX4E2toWni/4k0l2w2vdEsB6KThR+QrDv0wkaiut1WLZptrCBwCqf98jJ/U1z91AXulXHCrWCmuZEpHY+DJVi0jy2PIcnFL4znjHhmToWluEjX8Mk/wAhXP6ZJcW1+1iGQCe1W7jLNhVVchyT2AGSf92qviXWl1S1sIbdSLVGd0ZhhpeQN5HbOOB2AHfNX7KaqqUtuhdmU9Hj8y+hHpzXR6nBvtJAMZUeYP6/pXO6Q5huDLj7gHH1rrgnmqrYyM4PoVNcmNbjUjPoTbU87Mr6dqKTISBnNXfE+tLJIsicvKBge+KfqtgwVxj5kJH5VlaRpcmuasCzARRKSS5wqgDJJPoBXdDknapLoVY39BlJ8tJONwBGau+ItIMtu80a5kQZYD+Iev1qjLcCcCW2UpaRti3yMFx3c+59OwxXYaXMuo2aN/GOtediJypTVVEtWOQRvM02zb/ZIqvdj/QLj/dra1TTF0+IRxghA7Mo9Ae1Y94QmnzMenA/WuilNVJKS6sLakvhCVIp2uJDhYAXOfbp+tSaaGmRZDy9zcSP+oH9KwrWYxRNApx58q5/3Rlj/IVu6ROFaNsfLYWvmN/vnn+bCu+rT5qii9v0G0V9RYT3epnqoUqPwOK4Oe4YXz4P3SMfUV1sspisJZDkvK35/wCTWLrmhSWUENyoJ2EpJ9QASfzaqw81zvm6lRO5S6WTQ5LhDkFDN+G3/GtTW9cW90PQtJtWUw29rG87qfvylQdv0XP559K4CDV/snhLUbU582QKkR9FY/N/L9a2oPKtLeFZTtjQKhx1PbA9ya5VTlRUopbuy9NBNNaImN3El1eLLKsdtBtJdu3Az+tc1rfiSTVR9mgDQ2CDGzo0nfLfzxWZreqHVNRuDF8lsJCyqOg9z6mk0+wF0hnnZorCM4LY+aVv7q+9d1DDKkuZ7jtYltoh5fnuPkH3eKhzNqV2sEABdsnk4VQOrE9gB1NLd3E+oXcVpaQM0srCKKCLk5PRR6n1NLdSJpsMmn2siyOcC6uE5Er5+4p/uKf++jz0xXVGPUaj1Lv9l6V/0HB/4CPRWL5sPv8AnRTsx8rPs/wz4ctI0nEC/JJNgM38TE5LH6DgegpdE8QvB4zurZJ/+JazbY2YBRGwGOO5BwTW1vTQdM8pgP3C7WJP3nbr/hXL+ItOia6iubMMbe7cXMbFApK4Cjp7hq/N6EFWVSpVd+iuafCrlTxN8MUn8RQajpcSx6bPKZLu2TpHN2Kj+43J9j9RVjxNGqz29ogwtvCiY92+Y/zr0Lw8Xksw8uWCja4/vKeK47xbp8tt4imLKDDP/pELDkNF0H4jGCPUV1UMfKthpU5u8otfNa6/fb8CJRvqea6p+81iNB0XJ/pWV4rtmuZNOiHJ2scfVsf0rRkkEmuznqIhit6w0RdS1lJM74bdFUHGMtjJ/Umvap1Y4bDc8ui/MmK1uN0fRjZaarFfmxhR6k1m+KLn7Fbro1qRuY7rhx3b+79BXb+IbqPRLBZOPMHES+rev4Vg+E7GyuLG9vNR04XtzNKohLkqFwCWO4e5XiufLqip05Yyr129Nrhymv8AD7w+ukWguGXN9cr8v/TKM9/qf5V0VzADKQB3q3oirKpuNoVpBllHRT0wPb0qV4wXLHp1r53MMXKvXbfyKSOT8UzrZWL84wteUpcs0oJBYk4VR1J9K7f4hagADED944ri9PkFhbT6w/3oG8m0U/x3BGd30Rfm+pSvocmwy9jzS6j5bnXeH9APivxLDo/2u3trPSkaa4uJmxGbjoAT3w2FH0Y1uHwFqNjd3H9qNFZWEChnvifMiYE4Gwr99iei9fXFcHHINC0y0t2JE86i7mJPTI+QH/gOT/wKvU/D/h2e60myfV5DFZMwuvIZvmuJCPlyvZVXue5OM13YqpRp0vazW22v3L+tQ5b9C9b/AAx0YaPHqlpcXV3O0qo8cxCbM55wv0zjJ4NZvi3R9I0vSjOzyQmUtHbBGLGVh1O1v4B0LZGD611ev+IdJ8L6H9pviRYCQiO3ibbLfTY/1aeigY3P/CPc4rw/VfEN94n1KXUtQZPOcBEijGI4Ix92NB2UfryTya4qNOWKtiGuWNlZd31euy/N+RrKKSOc1e2y3mgcirWjSx3CbGxnvWoNEv8AVtN1G8s7Zp4NPVXuNhBaNWJAbb1I4OSOlcvZiRbqP7OGd3OAiDcW+gHWvVor3LdjJxNjUdJMP7yNcof0rr/Cy/aLa2OPuArWfJ9o0qWK01e0mtJZEDhLhCpKnocHtXVeG7OKJV8ogozFv5VxZq7YeTe5HKN8RLFczR2hjAuIIPNRh/GmTuX6jqPbNQeGrmwsPtQuhiFo87wuTnPTFHiV2g8SrLGfmhRCAahhtI7eS7yQYjIsMYbuGw+fwXH515eHnKlCnVW9iktbmN430+3GpWOuWsHl2u77PNx1U8bj+BP6VhW0IuY5IZMebExRvqDivWrbRodU0y60y7GY5VMR/wBk9jXlEsc2ma5NDcjbMQPNH+0Plb9VJ/Gt8Piniqcoy+KLv8mJxuXPDyHSLi4vCPktkLqD0Zzwg/Pn6A1N8P7F73Xbm7kyzAHLHqSep/H+tWdbC29qtmPlES+dcN/tEdPwGB9Sa0/B+m3X9gweRE4u9adhGF4YRd2B7cDGe3zHtW9WnOrB0KS96Vl/n9y/rUTV9EWrqB9e1MLbjdGuUi9No+/Ifbjr6L71heK7FRqt/Goysa7B9Agr0CzS1tImtLF0kDALPcIMLJjoiekY7f3jyewHL+Jod2t6n7u39aydWnCSoUdVBWv5hKKSMfwKm/w7KmPuzj/0E/4VR1y1xcZx3rV8DYj8PXLHoLoL/wCOtSa8qsN4IzWE21i5WFYyre2B8tsdeKsPF9lul7BqksGDwe4pdYcGOJx1FejiKXNCMh2NvRrFbnUIZWXKwgyn8On64rZubdhCFXmSVsD6nik8J2Mw0kXciFftnEWerIDy30J/lVPx9qo0XRrydGxKEFvDj/no/AP4Dcfwrw505VMRDC/1r/wLAo3djz7U7qPVNXuJVbNtG3lQ/wC4vyg/jjP4025hXy7dlHV657TpG+VRwo4rpHO6S1T0Oa96rScaiG4nT6UouIEB+9jB/pWtLZ5txMQRFK6RSnsOrN+aq1ZGifu32++K7a1tormKW3eTFtewPDIw4MZYFc/8BJB+hNeRNRp4uPNtdfmOCXMrnlMFz9qWWZvvysXP1JzU1pCsk4Lj5B8zfQcmqMccllcS2k6lJoXMbof4WBwR+YrTHyWsmPvSkRj6dT/T867nTtU1IcbMWyLmf7UF3StKNo9TnNGoeH4j4knlchtOjtxNkcB1dyQg+uNv4N6Vet4jBD5ka73TEcK/35W4H6mtaa0iXR4LKJt/2CT53HR96klj7blbHs3vU0azi5T+4EtDktQumtrbU75iBIY/JQjgBpPl4+i7vyrA07R1f4f+KtUYAz3DJBGO6xIwZz+LbR/wE1N4puSy2ljFgs7PdOPU/cQfox/GrenXiW2mzaS5BglhaE+5I6/nXdByp0oyW7d/lcpRskx2gy/aPh7YE8tCJID7bWJH6GrXhS0EOm/aLlCySSn7PCekxHBJ/wBgd/U8etYngnVrGx0S5s9RZnCXG5bdDhpsqBtB7DI5PYdOTXaadI2o3JuH2LwFSONcJGo6Ko7KBWOIvhpVJLq3b5g42bZqNZMNk7tuaU9SOuOv4Vna1GBak9zXXX9t5bwxEcQxZOfU8/1rl9ZXNsoHevCpNyqK5PKYehxhptp9GP6VZ1K2lsy4lieP5eN6kdqk0awaS5CeWXBVty+oxyPyr6A8BeOrKfwtd2GuPHNd6NEpDSqGN1bniNwD1b+Aj1HvXtYTCwxFVqUuXTTTR23LhBPRnyrbQeZFGuOC/wDWvUvDOlGOxurmOSGO+uI3jtBKcAsB1/PFUPEPk67q91rVnpVvp+lm4+zoLdQqNIASQB3IH3iOMkVV8Uaips/CklkdkkNvMHwejrKQT+PFbRpctdN6parpfzEo2Z59qFnNphuhdIyXEOQ6v13VT8O6VJeTRKqF5HYBVHdjXf8AihV8V6dHNEoF4I1WQj+LB6GrfgfTE022vNXkX/jyQJACOszcD8hk/lXTh3Cc3CL6/gh8qRaudMig1PTtNjwYtOQh3HRpDy5/PA/4DWfqVwsc091IA0NgoupFPR5CcQx/99fMfYGtmzRzHdSlixjVUz7sf/11x3juZtNis7BnUvcj+0ZtpyPmyI1P0QE47bq5MJfF42VT7Mf6QlFsx/CO6PxZos8wkP2q8xvZeG/vc+uW5HvWprtl5OoSxkfckZfyNX9OtXmfRtN2LnTDDdJJ/wA8pm/eSfUMrKp91U9q0fGVt5ev3YxjM7H8zmtMfKLrJp7aMJRVzyzXIDFeRsOtd3q0n9p6VpcK8vciNAPUkgVzXiW3xLCcd63vBTC91nTxKf3GmI90+fSJWcfqBTqU1Vp0p/ysbjsZeqWw1DXNSkYYWe4lAP8AwIgfyFaHha2MQhLDBjlJP5rTvsrRWdvI4/eHkn36mtC1xbxlhj5mZ/w4/wAKwrT56DS7ko8x8TDdrE0Q6ROy/juNaPhCeS01BREQGlRoiT2DDGfwrM1F/tOqXUv9+Rm/WpIZjayxupwR0xXsulegqfkXy6HQSqs16/l/6uP5V/lXUaJZmUsiYDbd2T0GO5rmtJQSx4HLBvnPv6fl/OuigujarIVOCY2T8xivOxMeePs10J5dSrczxw6xDcQcxIAV98E8/jWc0EYmkMa7Y2dmAx0BOamt4j5EW/kqoFaGm28ct2DIMxRI0zj1CqTj8cAfjXLGn73LH0FYo3+nILWNRx5ilX9pBg4/Ir+dchfR+Rb30xGGijKL7O3yj+ZP4V1pu3k0vVHk+ae2dL0j1G7ZJj8HB/4DXLeLHDWkQh5WVvMYjvheP5mvSwtNKa7Fxjqj1z4a+HNB0f4PWV7rVjazzavNNchp4tzBc7FCnqOEz+Ncxr3hOw0GeDxHBEG0e1j+0rExLK0+cQxAn+83zEdlRq9I0k6XqMWg6RdwySaHommxxTFH275NmcDHOC2a4TxhdL4lutO8N6ahi0XTpZJ23NndI33mY/7KDaPx9a9HEVYRftJWsvvuv0B73OG8N6S7mfWL5i9xMzEO/UseWY/qa1rhUv5NJlRlMGx5AoPIO7HI+gX86j1bXVjkSw0pI9jRmNZJBkLGRy2Pcc5Pb60nhqGOUwzQu8ouySZJOWYBio+g4zj3rynzck681q9vJC5bK7NXWLYh7KEj5ghc/U1jSW43zyY9hXVawu/WJj/DEoX8hWLcReXbKT1c5rkj8ViVE4rU45tU1OBArCK1jS3dgcfKzHAPsScVY1aIR6kYAMC3VYsemBz+uafabT4hWF2Cx3cDxFvQ8lT+DKpqEs13dtK33pWLH8a9mUX7vkjRx2L1nbMLQuvByGP0FdZYQkwlM525A/A/4VyM0zRzeWhICrtIrsdIJeNvXKsP+BIv9RXFmMV7JIhxKXiWwt7KGKVpc3V45dYFX7sY43E+pYHj2rm9Vs00m3GkxJtu7nEl4/dFPIj9vU/gK9B8QpbWOm2WtSjzLiykaG3g25DyOAylvZdrH3OKyNK0+30aKbWtbbzbwHzfLcZ2sTxkH7zk9B0HU9KvAUXWjFw2tqOxfTwLG/h+31PUr+30fSlACyTqWeXj+FByTXN6NqFrbanLFaySyWe7CPMgRmHqVBOPpml1HW73xHLNJqMhJIzDHnKxL6D39T3rmoZja3QPoeaqrh6UoOlBXt17jVM9S1DTIdRtfLdghPMcuMhT7+1cBq9ky6fexFSJIWwwI9D/ACrvfD16l9aeQ5ywHyn1rH8SWJQSsRyy7G9/T/D8q8jBydKr7KXRgonmlomZovVY5D+mP61uxKINDuZB9++uSo/3I/8A65H5VnWkeJ5n/wCecSj82z/StRh5iaVajpHErH6sSx/mK+lnpzS8v6/AJIpTRqL21ib/AFduvmuPp/8AXrYhtUvdB0xpwSb1riVwfQybf/ZKzlsrjUlv5baMu0sgiDdFRB1LMeAOnWuw1Wzi0ZtF00yxuthp0RlkTO0s2ZGIz/v1xzhy0nLrt+rDl0PNYrBUkn024/hYxlv5H+VZN1qNxqFzLO+UWMsI4wchSePxNaOr6qtzrhlRdiSL8p+nQmktdNWdmuZgVslfJ2/ekc/wL7+p7CvSpx91SqLW3/DmijbcpWGlJJEJpwy2itgKv352/ur/AI9qlvppZ54baGIyXLkRQ28Aztz0RR3J7mtG5lmmuIre1hMt7MRDFBAudueiIO59TUdxIug79M0+RJ9duf3N3exNuW3U8GGFh1PZ3HXoOMlrhDnfM9hKHM7stR2kHhvSZlhmWbXLxmguLmMgpbxADfHE3cknazj0KjjJPKSw4UcYJ5x6elb10scNusUX+qjURJ7gdT+JJP41lS/Mzeg4oheTuPluUvswoq/5Z9KK1HY+lE1u91u4tNMKt5dtMCzHrcTOcID7Lk13lkg1LVNQtY2LWViwtocjj92AhI+pBP41w/h64MOr2OoTtueC3l1SUnn5sERj8wn513/gSy+zabHvJLld7M3Vie9fneIlClRm0rL+v+HM7XNG41JPDsKyyY8nGHH+zUl/JBrWlGKJlkaUF7Rs4xLj7mewfgfXBrnviQzJpbAdNo/lXkHh7xzNp4NhcM7wRtj/AHUJ6/gf515+W4OdWl9Zp6tPVd0VstCPRt89zPJIrLI0h3IwwynPII9R0r2TQNK2IigbWfkk/wAI7k1ys+kjUdbh1ODBF8yC4K9DIcYf/gQ5P+0D610njLxungC1R4YIZ766YqkUv3ViHBJ+vSvTzBvEV6WFp6c2vy/4Cv8AcRBXZ514r1VvEGtuLbL26N5Vuo7joPz/AK16EsC6fodjpsYU/wBmk72A6tIMsf8AvpcUvhvxJ4O8XGzuL3Qxo2sIvnRTQ42nOQGYDj3AIB6GtJtCmiupbYSrNFeoyRTIflZ+qfqAPxruzODhGNGl8C00/C/YproM8PArDNmrWoTC3tnc+lQaT+7013xgkgYNY3jfUfseltg4YjFfJKLqV1HuxLRHkvie8n1jXIrO2HmTSuI419WJ/lS6baw+I/EVhpkEmdIsm8lJOgcZ3Sy/8CwzfQKO1Y0t3/Z9ldakWxeX++0tDnlI+k0v5HYD/tN6V6r8OvDJ8I2MGsahEo1OVBJZ2zf8sUIyJZB6sOiHtgnrg/ec0MLh/edkv608y0tNR+g6BG18/irW7f8A0i6fz9N0yZeIo/8AlnLMp/2QNkZ64DHjANjxP4sksj/rTPqF0SQGOTk/xGjWtaW3jub67lZ25dmY5Z2P9Sa850/UVudSOo34ZzK+FRT0Ht9K8bmlj6ntJ6Qjsv6/Fkt3KOvXlzf+IJ5LqaSVoAIU3nOwDkgDsMkniiK5CLjNbmqaFDqMstzp84adwXaB+H9/rWBoui6j4g1eLSrCHddyE53cLGo6ux7KPWvoKfK4qC6WKTTR3vwkubybxpFDbDNrJC6Xzk4WKA/xk+oYKR6niu28RJD8N7a7utG0S2gusu9xdRrlwCfvLnoAT0XgZz0rn7i903who7aDoz+YrHN7ekYe7k/oo7Cup8L+IYfHnheaPIbVtGIim8wAlkIIjcjupGUP0964sfUlltSGLjqtpenR/J9fOxHNzbHznr3ia91+/kvb64eWZhhSx+6B0Ar134ZM1z4fsZHJLOznJ9NxH9K838R/C7xDJrcq+HNHu9Q06Ys4aLG2zYH5o5XJCpjOVLEZUj0Nep/D7S59A0Ox0+7ltZbuBDva0nWaLJZjgOvDYzg4JGQafEFSEsAqkHfma/Jms4rkUlsYHivV408aXlqzDMccQOPXYD/WrHie+bSdP0yaYDaHWBSPQDLH69B9AKzvFfgW8uviHd6raarpl/pxuY3uUgn2T2oAA2NE4BblcZXI57V0/jmwi1nwjcaXDCrarZxf2lC3dlXIlT67DvH+4a4/Zw5sPhr7x1+7/Mhw1Oh024WVbS6BGy4UI+P7w7/iMVg+O9A2a1aa0ybreNG8/jgyLjaD/vEj8jWR8JtWfWvCs9o7ZuLN9oJPpyv6ZFeg6go1/QHgIJfCyBT3kTJH5gsPxrx4S+pYxp9Lr/L9BW6HjWv+bcvZ6QjH7XqEnmXD91Tr/ia6Dxb4vazgTR7DbHKsKW9w8Z4hhUDbbofpy56sSR61xttqp/tDVtZlzvRjDCPQL2H44rItZGnDyOxZ3JZie5Pevq6CdCjfq/13/wAvkEF1PWPCuqLPHGueeKk8RDOuaj7yN/M1594f1ZtP1CFWOEd1H616H4jG3Xr3P/PZh+teFUpewqNrZkyVjlPDs5h8MX+Dyl4v8mrLkv3ndlZs1Nocp/s/VLXsZw/5ZH9axrh/Jm59a9nCOKqzugRu6VNjeh7VoobURSXuo/Np9seYgcNcydREv16sew9yKreH47BnM1/IyWyjdIyHlVA5x71D4f8A+Kt8a6daLCY9KtX80xMc+XCuXIJ7sQvzHuT6YrajOE4Ny2j/AF+HUaj1PaLZZ0toDdbftEcS7wowqsRkqB2AJ2gdgtcJ47ht7/ToLSVA0vmNcZ7r/Cv8m/Ou8u5ZJgq5/fTtuP1JrzHWbsXOpzSD/VM2yMf7I4X9B+tfN5a51q1XFv8Aq/8AwAV9zz9bb7PMEA6GtuzQy3iewqe/sAsglHSpNFj8y6J617lXERqNNA9jbtkMUq9s112lTmNlcgMmeVPcdx+Wa5zUVFrJbr6Jk/iTV+3uvJ2Pn5B94e3+ea8TMYXZPU534o2P9na/b6lHkwainzN/01QAE/UqVb6k1UtoGk+ypj5tgYj3bn+WK7rxTpMHiHw60U0hRbZ1ug6jJwnLqP8AeQsPriuW0cyTzSXKRgykZjj7F2OEX6D+QrelinWw0WtZbP16feVLVl2NVtjNcZ/d2WbeH/bnYfO3/AFOPqwrM0y4mvrXX0QZQRQSZ7KFmUE59AHNR+Ir6O0tobSF9yxLsV/75Jy8n/AmJP0x6VgeC9eN1rmp2EUyxobBtu7BDus0TEYPUkAgCvQoUdHy7RT1/N/eCjfYoay9tEYL8ANLNI7jj7sSjZGM+5DN+Ao8PaXJ4jvyizLb2sC+bcXTj5YU+ndieFXuT9a7Xx74BT+1WitA0Gl3EcUmnSzYH+jheXb0CkEH3zWDGbXSrMWdo7CyiPmSSuMNO4H+sb04zgfwj3JNdcqkIR13WiXf/gFuy3PPZyLa/mCjBSVx+Rr07wJLNc6ppllcR+W0ky71PJEf3jn6gGvNN5edr9ACGleVc+meD+tei/DLdPrX2hmJEEDOznsWIQf+hVWOj7qclsr/AHK4NHq+sfvLm+mP8Qrjr7bIUQ+ldhq8imK6Zeh4rzzULvyb4ITjAzXx+DvNt9TNIsW1yItUjgjPzFSTg9u9JYMuqvFmdrQ2tyYjcBdxjibG/jv8pJA9VFcfpOvrD4pvrqeLzVtrSTyYT/y1lYBUH4sw/Kum0u2XSZY7Z5DJ9oixLIehlHJx+ZH4V9RUwro4RTXxLX8v0uN6Mra74nF9qMTW8b2unW8cttaWAPFvCG43esjMNzHufwrA1PUmjuLG3B+eG2BP+9IzOf5ip/EdsYLl5weZsRkY6ODyfxFczZyNq/ieRVO4NMIk+gwo/lXbCSxCjW8v6/Uve8jv9Hukgv47I9TGrN9Tz/LFdVfyiARabCMRWoN1Pju5HGfoMCvPtH23fi68umY/YbVmkdvVE4x+JAH4108uuWOnaLd3mqXLx6jqzb4IY4i5kjVhu56KMkAZ64Ncn1eUOevHeSsl5vf7kZtdC3p0jPp92+4/62LjPXhz/SuC8SQPqvjOLT0JZpWhh+hYLn+ZrpfD+uQ6ml/bQwsgjMT73Iyc7x0qr4etRdfEHWNRl/1Wns5X3bG1f15/CpyqPs8RPnWy/wAn+RcfdWp1Dxx2U1xIvE9xKxA7gZ4/TFO8cKH1KC4HSeOKX8SMH9QaoSSB59+/IUkZPap9blN1omnXm0hd7RA/7pz/AFryYSlOUpS3er/r5mSOG8WJtWFv9qovCt48F/ewx9buAwn/AHTjP8qf4ykAt4T/ALYrnbHUjpup290P4GGR6ivZw0XUw3KbWuj0bW8Q2sC9DiqV9OLfTWkP8MQ/rSw6nB4kLkkRFeg7ZNZ3jOKfT9LCMpKlAu4Dg1y06XLai3rczUdbHBW58yQse5zU6PEJpJZt5ihjZsL3bHyj6Zxn2qnbybUJ71LJGZLeKBf9ZdSqmPbqa9+TV7G9jsfCsDR6Wkkg+eUmQn61oF97lc96innjsYEhQ42KFptifOG+vMWt6r6mVr6ll8Rrj0q1oBEsGsXLfdSFYV/3ncf+yo1WdL0Ztbju0Q4dVIX/AHscVmI/9l+HrCB/lnvXku5AeoVSY0/VZD+NYUbPna3X6isUrVRLrFzZjgXdtLD/AN9IcfriuZigR9Ql0qYtlI4zljyH2An9Sa0kuWTW4JVBJBB469RUsFiP7c1a9dcNNdybB1wgY4rvhJUqDk/L7zRKyOot9Ukg06eJAQ8rhiQeSQMAfnWbr9xFoGjxW0h/0vUizS46iFfvD/gTYX6A1s6JYm+eCfK+SJGjBJ43gA4P4EH6V5rr2sx+J/E99eqSdOtl8qH3iTgEe7HJ/wCBVw0ebEVrS+GOv+S+/USj1KGp3TxWzFv+PvUDuf8A2Is9Pbcf0Fdr8Nk89LRT0heQH2HBH864BHe+vLnzyDLIBKuB0AHQewH8q9U8CaLfaVoNxrVzA0VhcFhaySYUzHbglAeWUHqw4zxnNelioXouC8r/ANeRU17tkX2T7VPeS9fMcgfnWRr+LdivQRriui09BHCjP90Zkb6CuUvtTjh1nTZp42lia6R5IlwS6BgSBnjkDHNeNh37XEPsZpHDgl7izlB+YB+foc/1rW0q1a6v44kGWYhR9Sa6HxxcaHe6vJc6Dp0un2bkk20oAMbE5IGCRiqPhlxa3L3jf8u6mUe5GAv6kV7daaTaXQvcwpX/ANNlBPRyOPY4ruNEbKEjvAjfiuR/SuDv1+z6ndx/3JnX8mNdl4ZmDpBk8NG6fkw/+KrkzDWFxOJ2N1B9q0W8CQiaW2aO5iQnjcrgZ/JyfwryrxBq/wDal2Y0kLW1ux2P/wA9X6F/p2Ht9a9V0xRfwNZmQxi+ga2ZxwVLKV/mRXk/iSyjsIoBEu0RLtI9MVOV4hxpOh3b/QajrcqW9633WPI71DcQy3FxGkETyzyHCRxqWZj6ADk1mx3JZ12glicADqTXpn/CR2/gzwxNpGkwp/b2oLs1LVj/AKxFP/LtD/cUD77Dljx0r01BRlfYu1gtNI1bwvYaffajHFGlwSFRJ0kdAOzqpOw+xrotWij1TTvOQ5Drg15hDfmMmIsfLbhhniux8M6kQr2MzcMMrzXiY6i1L20d0RJdTiZ7ZoFveCH3hPyU/wCIrQitnxcXjFY4xmG33dZnAxtQd8AZJ6D1rT19Y7eQO8ZfY5cIOFY4x8x9PpXMteS3WpJNO+XEbhB0VRjoo7DmvXoS9tSUnsCV1c6rRoVGl2MMnzuiGXyUyFQuSBI57v6DsPSsvxJqH2h76UE4kYRLn+6OB+gqX+14or8WgdI7e1G3eTjfIF25J746AD+ZrC8T3IhFvYWrEpcPueRhy2D+gHXH511Soupy9kVGNzk76WNtURkCyJHtBDfdbHUfTtWtp73N7dm1tLcSXFw58mCIdGPZcnjj17DmsprSa61f7FaRGWZVACr9NzE+gA5JPQCnO6ROrxZkhT5Wl5xIe+PbsPXrXTJJxSNHG6NTUtSTQLWa10udZ76YGG81KI5VQesMJ/u9mf8Ai6D5fvZuhIEMk/eMbE/3m7/gM1I8Nkx8pkMHAG5TuRx2JHUcelVxKLF/s6/MsZJJHcn/AOtilKSlFxirFSiraF6+kACKO1UUG4ovdjmorq7EhBB606zcy3A2jJyFA9zxSjHliTayOg8of3P1orf/ALKj/vD86K8/28TDmR6hYTudSu7aIhfOe3s8kdEUBj+ZUV7DpGIrV9owM4oor88zZtYdW6/5IRn+N7dJtLRnGVJ8tvxr5p8QQnw5rv2jiWNGKyx5x5iHhl9sjv2ODRRXqcJt+xkvMfU9V+DeuCLxdH4ZvVa5tQVaKQ/eEb4IB/2hkH65riPilczaj8Wte065bMOm3b2oVTwUi9Pr/WiivehTg4+3t7yTSflaL/MUdmb/AIUn+z2lzqDDdLJx9B6V3nhDWpNTsZGTKTW7hXB+6/cHHY0UV8ljZSi6lSL1TM2dA063sEu1NjmTc/oT3Nea/E+eR47a2jO1pWCAnoCxwD+tFFLDRj9apStq1dh0OX8J6PZ6v4mvNSu4hLpuhypZWtm4yHdc7C/quVZyP4mOOma9dlY61HcysSt+sb3Uj/wzKpwxI/hf6cH2oor2cwk514UJfDyt287N3/A1lqeL+LNWkvtQayGVhgbBH95vWs2J8azHbD7kICj69SaKKuilGkku1/yJRJ4mvZtP1f8A0dyskZBVgcYyBXq3iaUeBdOXTraKMarqEavfXcYxv4zsXuFH69aKK97CxTSm97Ey2OOuvGt78Pb2M6dHBJqzRq73M8SyBAwztQHpweT1rIs/j/4q07Wor+5a1nshJuurRLdIxPGfvLuAyPUehAoop1KMKycaqunodVKpOMeRPRnrHjvT7KcMj+b/AGTrEcTumAXjJ5jlCn5S6Fuh4IJHeqfhnS7jQdN0/Tbt4XubaNopHt12oxEjDIHbPWiiviOeTytxb0Ulb7mYr4WuzN5Ro3i/Q9R8Rx6RDZeINGmmsJLiEbVuI0bBLKOC5G35jz1FcNomv3Fw8muSctaantVCesWNuw/Vcg/U0UUsPUlz1JX1hJJeS7BPuWtGlj8PeNL3TIIESAGG1jWMYAVEJUn1JDLk9zmu1snMV7dW6kgZ3KR/Ceo/WiiufOkliZNdiTyjx/aQaNp+v3EMSAXNzbW8Sj/lmZg00h/KLaP96uF02b5RRRX10G3g6LfWKKj8JZu38t7eQdRKn/oQr2XxjFs1u+cHpcOf1NFFeXj3+7p+rJqbI5O10+zs9BN9H5xu7q4KvuI2AZPQVyGujy23Ciiumi2qy80A+3um/sop2lfDf7qjcR+JI/KvQ/hHpixaZfaoxDTXO2Mewclj+iKPzooozGThg58un/BYM7HWbxrWC/mXO6GIRpjsznZn8ASfyry/UptpBA+70oorHJUvqi8w7BqMxa0jOPvDNafgfTW1K8SJWVSz8lvTqaKKrDpOcYva4y94icGZtowEwB+Cio4Lgm2RsdBmiiuaq+bDqT3uzJ7mzo9+32a5t3G5YTj6r6fkcVnRWg0y2nRT84me3Rh2+XLH/vkhR9W9qKK5sDpUnb1/As8f8X69I7v5YK7yUX2FWdB09NM0Cyuj81zq88b7h/BEjkhfqWTJ+i0UV9NL3MKuXS7KWkT2PxHrl3rXhCyiupS32I/K2BudGOdjN1IDcgdOT7V4pqVxPr+vReHoZPIhL4nk7uAMkD2x+dFFcOTSdWTdTXlTt5W2+4tdyjcyLHA0EI2xySeWo9EU5x/Ku98FzNpuhS3C9b6+SDjqEiUsQfqzr/3zRRXoYptwqN9n/kQehyXJk01mOeTzXnXiiZk1J9p5ZABRRXy2WfxmvUhbHNadMk/j+7YLiOBiyr/1zTC/rg1vapqFwTEUbmN94BPHy8n9AaKK+7rq6synujR15vOspGAAM0auM/3h0P6CsK3GieHrFY9OsZ5tTVQZdRu5MsHI+by41+VRnOCcmiivIyh/u5LzC5Z0ws2mW0YI36lLl2x0RWwF/PJ/Ksnx5ei78RTIqlY7NRaQr6Kg6/idx/GiivTxDftEuy/RC+0y78OXP2m8VufMSJif+BNW9FINNtb+ZMlru6klY98AkAUUVxUP95rei/QJ7F23iEsayys3krC9w4TqVUZIHucYqn4d1iXXfhve3Eww8GqB1A6KsikbR9NooorzsPFezqPz/wAykvdZx/je4KwWw9XFcnezkIvuKKK9PL1+6j8zSJuaNdsuiSyDO53C/lXZzeIVuJhpl3CZoUjjTJ652Ak/rRRXLiYrmm+1/wBDN7s5/V/CUUL7rWTYG+YKelZWnRD+3F34P2SEuB6sTj+lFFaUakp0OaTu7FJtxZNe3jPKc9Sa1dFuTvCEcEUUV0YhJUdBdD0TwdKLTV2QDKzRh8ehFcj47cSeN7iyjzHbWwW2QddqIvP5ncfxoorLDRTlr1aEjl/tn2672xJ5MA6KOpHue5rXt186RIV+XccZ9qKKzx05OVuxTK3iDxNceF7DXdJtxmPVbQBX7wyKeXHuYzIh/wB72rntH09LTR36FpIRISP9ocD8B/OiitabthYNbt6lS+E1fD2l2enx2WtXsK3czxSy28DjMSrHwzSDI3n0TIU9z2rpvD3jS7+IVve3U4ZYUuEt4zId0jDbnLEcDsAqgKo4A70UV35i+XByt2X5ky+F/I6PVMW+nz7e+Ix9K8s1q8I1/TUx8qv0/Ciivnco1u35/kKG5NqUheYg+v8ASprMZPlZIHlmTjvtIOKKK9FPYb2MjxY3k+KdZjUfKt3IB/30a1vDN4whi6/LIw/Nc/0oorXEpew/rsWzrLTUZLeGR0JDwvvU+hzkVyPjxzLrOu4AEUd0No7jzEEg/LdiiiuXAJXn6oInK+F/ku7m9IBNkoZAf77HCn8OT9cVNNO89/b245Z3VAWPVmPUn6miivaes9St5HrOn/D7TfC9jc6lra/2pcW0scRgHEIkfkDHVl9Sf++a4jUL5otTuJ41CFJiQFGAAT0A9KKKeYwjFxgloJmpqEy3tsssgOCuTiuDvdQKXMk4jG1FZUT3GOtFFc2WfwnHpcUEY73808UcsrlpHbcT0xz0rauJftTWrMPmXjP1xRRXpz0jIt7nK2F6ZNRv53L4bduVTjcpP3T7etX0u5JiwJxE42mNfu4+lFFOsveLe46AedYQu33oLj7Mx/vDG5T/ADH5VkQ3pmlkLA5ZiaKKUPtEoguJyJeK6Hw9FsijuWwTywHvnFFFVW0pin8J1fnSetFFFeMY2R//2Q==));background-size:cover;background-position:center;padding:24px 28px;border-radius:16px;min-height:159px;display:grid;align-content:center;gap:9px}.hero small{color:#e3f0db}.hero h1{font-size:clamp(1.7rem,3.4vw,2.65rem)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px}.metric,.panel,.task{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}.metric{text-align:left;font-weight:400;color:var(--ink)}.metric b{display:block;font-size:clamp(1.25rem,2.4vw,1.95rem);line-height:1.2;margin:5px 0}.sectionhead,.pagehead{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}.pagehead{margin:4px 0 22px}.pagehead p{margin-top:8px}.overgrid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(250px,1fr);gap:16px}.map{position:relative;aspect-ratio:2.45;background:#e6efda;border-radius:11px;overflow:hidden;isolation:isolate}.intro .map{aspect-ratio:1.95;background:#102e25}.plot{position:absolute;inset:0;border-radius:0;background:var(--c);clip-path:polygon(var(--poly));padding:0;color:white}.plot span{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);background:#153126eb;padding:3px 7px;border-radius:5px;white-space:nowrap;font-size:clamp(.75rem,1vw,.88rem)}.plot:is(:hover,:focus-visible){filter:brightness(1.12)}.plot:focus-visible span{outline:2px solid white}.lane{position:absolute;pointer-events:none;top:64%;left:-7%;width:115%;height:24%;border-top:6px solid #18382b;border-radius:50%;transform:rotate(5deg)}.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px}.attention{display:grid;align-content:start;gap:7px}.attention button{display:flex;justify-content:space-between;background:#f3f6ee;text-align:left;gap:8px}.attention small{display:block}.pill{display:inline-block;font-size:.82rem;font-weight:650;background:#eaf2e5;color:#245a3b;border-radius:30px;padding:3px 9px;white-space:nowrap}.warn{background:#f8eccc;color:#765111}.tasksblock{margin-top:22px}.taskgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.task{text-align:left;display:grid;align-content:start;gap:8px}.task h3{overflow-wrap:anywhere}.task p{color:var(--muted);font-size:.9rem}.taskgreen{background:#205d40;color:white;border-color:#205d40}.taskgreen p,.taskgreen small{color:#e3eedf}.stack{display:grid;gap:14px}.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.table{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:.88rem;color:var(--muted)}tr:last-child td{border-bottom:0}label{display:grid;gap:5px;font-weight:600}input,select,textarea{width:100%;min-width:0;padding:9px 11px;border:1px solid #b9cbbb;border-radius:8px;background:#fff;color:var(--ink)}textarea{min-height:75px;resize:vertical}.form{display:grid;gap:12px}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}.details div{background:#f1f5ed;padding:10px;border-radius:9px;overflow-wrap:anywhere}.details b{display:block}dialog{width:min(540px,calc(100% - 26px));padding:22px;border:1px solid var(--line);border-radius:17px;color:var(--ink);max-height:90vh;overflow:auto}dialog::backdrop{background:#0c251cb5}.toast{position:fixed;right:18px;bottom:18px;background:var(--dark);color:#fff;padding:12px 17px;border-radius:10px;z-index:10;max-width:calc(100% - 36px)}.toast:empty{display:none}#feedback{color:#792f22;white-space:pre-line}code{overflow-wrap:anywhere}.empty{padding:15px 0;color:var(--muted)}
+@media(max-width:1050px){.taskgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.overgrid{grid-template-columns:1fr}.attention{grid-template-columns:repeat(3,minmax(0,1fr))}.attention h2,.attention>.empty{grid-column:1/-1}.attention button{flex-direction:column;align-items:start}}
+@media(max-width:760px){.shell{display:block}.aside{height:auto;position:static;gap:6px;padding:10px 12px}.aside nav{display:flex;overflow:auto;padding-bottom:5px}.aside footer{display:flex;flex-wrap:wrap}.aside footer button{font-size:.88rem;padding:.45rem}.aside nav button{font-size:.9rem;padding:.55rem}.navicon{display:none}.top{flex-wrap:wrap;gap:10px}.profile{margin-left:auto}.search{order:3;flex-basis:100%}.login{grid-template-columns:1fr}.intro{gap:22px}.intro .map{display:none}.stats{grid-template-columns:1fr 1fr}.hero{min-height:132px;padding:18px}.content{padding-top:16px}.attention{grid-template-columns:1fr}.attention button{flex-direction:row}.pagehead{align-items:start}.metric{padding:12px}.map{aspect-ratio:1.8}}
+@media(max-width:390px){.profile .role{display:none}.taskgrid{grid-template-columns:1fr}.sectionhead{align-items:start}.plot span{font-size:.7rem}}
+.aside button{white-space:normal;text-align:left}.profile{background:#eef4e8;text-align:right}.role small{font-weight:500}.mode-access{width:min(100%,540px)}.mode-grid,.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.mode-card{min-width:0;background:#f9fcf4;text-align:left;display:grid;gap:5px;padding:14px}.mode-card span{font-size:2.1rem}.mode-card strong{overflow-wrap:anywhere}.mode-card small{line-height:1.35}.tabs button[aria-pressed=true]{background:var(--green);color:#fff}.gap-top{margin-top:14px}.bars{display:grid;gap:12px;margin-top:14px}.barlabel{display:flex;justify-content:space-between;gap:8px}.track{height:12px;border-radius:20px;background:#eef3e9;overflow:hidden;margin-top:3px}.track i{display:block;height:100%;background:#398258;border-radius:20px}.wide{width:min(920px,calc(100% - 26px))}.ticket-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(235px,1fr);gap:14px}.ticket-layout aside>h3{margin-bottom:8px}.thread-row{margin-top:9px;padding:11px;background:#f1f5ee;border-radius:10px}.thread-row p{white-space:pre-wrap;overflow-wrap:anywhere}.thread-row .sectionhead{margin-bottom:4px}.thread-form{margin-top:15px}.taskgrid .task{overflow-wrap:anywhere}.panel h2+p{margin-top:8px}@media(max-width:760px){.aside nav button{white-space:nowrap}.ticket-layout{grid-template-columns:1fr}.ticket-layout>aside{grid-row:1}.mode-access{padding:16px}.report-grid{grid-template-columns:1fr}.profile{padding:5px}.mode-card{padding:9px;font-size:.9rem}}
+/* Motion for screen changes, plot previews and quantitative charts. */
+:root {
+  --motion-ease: cubic-bezier(.22,.75,.25,1);
+  --motion-fast: 160ms;
+  --motion-page: 340ms;
+}
+
+@keyframes enter-screen {
+  from { opacity: .25; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes reveal-plot {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes grow-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes open-dialog {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes fade-backdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro > div:not(.map), .mode-access, .content > :first-child {
+    animation: enter-screen var(--motion-page) var(--motion-ease) both;
+  }
+  .mode-access { animation-delay: 65ms; }
+  .mode-card, .metric, .task {
+    animation: enter-screen var(--motion-page) var(--motion-ease) both;
+  }
+  :is(.mode-card, .metric, .task):nth-child(2) { animation-delay: 45ms; }
+  :is(.metric, .task):nth-child(3) { animation-delay: 80ms; }
+  :is(.metric, .task):nth-child(4) { animation-delay: 115ms; }
+
+  .intro .plot {
+    animation: reveal-plot 620ms var(--motion-ease) both;
+    animation-delay: calc(var(--plot-order) * 45ms);
+  }
+  .intro .lane { animation: fade-backdrop 320ms ease 290ms both; }
+  .track i {
+    transform-origin: left;
+    animation: grow-bar 1150ms var(--motion-ease) both;
+  }
+  .bars > :nth-child(2n) .track i { animation-delay: 55ms; }
+  .bars > :nth-child(3n) .track i { animation-delay: 100ms; }
+  dialog[open] { animation: open-dialog 230ms var(--motion-ease) both; }
+  dialog[open]::backdrop { animation: fade-backdrop 180ms ease both; }
+  .toast:not(:empty) { animation: enter-screen 190ms var(--motion-ease) both; }
+
+  button {
+    transition: background-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease,
+      filter var(--motion-fast) ease, translate var(--motion-fast) var(--motion-ease);
+  }
+  .mode-card span { transition: transform 240ms var(--motion-ease); }
+  .mode-card:active, .metric:active, .task:active { translate: 0 1px; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mode-card:hover, .metric:hover, .task:hover {
+    translate: 0 -3px;
+    box-shadow: 0 7px 15px #112e251a;
+  }
+  .mode-card:hover span { transform: translateY(-2px) rotate(-7deg); }
+}
+.mode-icon{display:block;width:42px;height:42px;color:var(--dark)}
+.mode-icon svg{display:block;width:100%;height:100%;fill:currentColor}
+@media (min-width: 761px) {
+  .shell { grid-template-columns: 300px minmax(0, 1fr); }
+  .aside { padding-inline: 18px; overflow-y: auto; }
+  .aside nav button { white-space: nowrap; font-size: .97rem; padding-inline: 12px; }
+  .navicon { flex: 0 0 23px; }
+}
+.aside nav { position: relative; }
+.aside nav button { position: relative; z-index: 1; }
+.aside nav.has-indicator button[aria-current=page] { background: transparent; }
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 9px;
+  background: #ffffff24;
+}
+@keyframes section-arrive {
+  from { opacity: .2; transform: translateX(36px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .content > :first-child { animation: none; }
+  .content.section-change > * {
+    animation: section-arrive 860ms var(--motion-ease) both;
+  }
+  .content.section-change > :nth-child(2) { animation-delay: 100ms; }
+  .content.section-change > :nth-child(n+3) { animation-delay: 170ms; }
+}
+.shell > div { min-width: 0; overflow-x: clip; }
+.refresh-icon { display: inline-block; flex: 0 0 1em; text-align: center; color: #bce59d; }
+
+@keyframes farm-icon-hop {
+  0%, 48%, 100% { transform: translateY(0) rotate(0); }
+  8% { transform: translateY(2px) scale(1.09,.9); }
+  22% { transform: translateY(-17px) rotate(var(--hop-tilt)); }
+  36% { transform: translateY(1px) scale(1.07,.94); }
+}
+@keyframes farm-icon-pop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  40% { transform: translateY(-19px) rotate(var(--hop-tilt)); }
+  70% { transform: translateY(1px) scale(1.1,.9); }
+}
+@keyframes refresh-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .mode-card { --hop-tilt: -13deg; }
+  .mode-card[data-value=animals] { --hop-tilt: 16deg; }
+  .mode-card .mode-icon svg {
+    transform-origin: center bottom;
+    animation: farm-icon-hop 1.55s cubic-bezier(.28,.68,.35,1) .22s 2 both;
+  }
+  .mode-card[data-value=animals] .mode-icon svg { animation-delay: .53s; }
+  .mode-card:is(:hover,:focus-visible) .mode-icon svg {
+    animation: farm-icon-pop .75s ease-in-out both;
+  }
+  button[aria-busy=true] .refresh-icon { animation: refresh-spin .65s linear infinite; }
+}
+.top .profile {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #e5efdc;
+  color: var(--green);
+  font-weight: 750;
+}
+.top .profile:hover { background: #d6e8cd; }
+.org-edit summary { cursor:pointer; font-weight:650 }.org-edit .details { margin-bottom:0 } @media(max-width:620px){.org-edit .details{grid-template-columns:1fr}}
+.top .search { position: relative; }
+.top .search input { padding-right: 48px; }
+.search .search-submit { position:absolute; right:2px; top:50%; transform:translateY(-50%); width:40px; height:40px; padding:0; display:grid; place-items:center; border-radius:50%; color:var(--green); background:transparent; }
+.search-submit span { position:relative; display:block; width:15px; height:15px; border:2px solid currentColor; border-radius:50%; margin:-3px 3px 0 0; }
+.search-submit span::after { content:""; position:absolute; width:8px; height:2px; border-radius:2px; background:currentColor; left:10px; top:11px; transform:rotate(45deg); transform-origin:left center; }
+.search .search-submit:hover { background:#dcead7; }
+.elephant-marker { display:none; position:absolute; width:clamp(29px,3.9vw,52px); z-index:2; pointer-events:none; transform:translate(-50%,-50%); color:#173b2c; }
+.intro .plot:hover + .elephant-marker { display:block; }
+.elephant-marker svg { display:block; width:100%; transform-origin:center bottom; }
+@keyframes elephant-bounce {
+  0%,100% { transform:translateY(0) scale(1.05,.95); }
+  45% { transform:translateY(-13px) rotate(-5deg); }
+  80% { transform:translateY(0) scale(1.08,.92); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .plot:hover + .elephant-marker svg { animation:elephant-bounce .78s ease-in-out infinite; }
+}
+
+.plan-browser{position:relative;margin:20px auto 0;width:100%;isolation:isolate}.plan-deck{height:365px;position:relative;overflow:hidden}.plan-tile{position:absolute;top:12px;left:50%;width:min(62%,310px);height:338px;overflow:hidden;border-radius:22px;background:#f6faef;border:1px solid #b6c9ad;transform:translateX(-50%);box-shadow:0 8px 24px #14372724;transition:transform .38s ease,filter .38s,opacity .38s}.plan-tile[data-place=center]{z-index:2}.plan-tile[data-place=left],.plan-tile[data-place=right]{filter:blur(2px);opacity:.55;pointer-events:none}.plan-tile[data-place=left]{transform:translateX(-105%) scale(.82)}.plan-tile[data-place=right]{transform:translateX(5%) scale(.82)}.plan-copy{padding:18px;display:grid;gap:8px}.plan-copy h3{font-size:1.25rem;margin:0}.plan-copy strong{margin:4px 0}.plan-art{height:130px;overflow:hidden;position:relative;background:#daedc5}.plan-art.standard{background:#c9dfcd}.plan-art.exchange{background:#cedfdd}.plan-art i{position:absolute;top:16%;left:23%;width:38px;height:38px;border-radius:50%;background:#fff9ce}.plan-art b,.plan-art:after{content:"";position:absolute;width:115%;height:125%;border-radius:50%;bottom:-76%;left:-25%;background:repeating-linear-gradient(35deg,#477657 0 12px,#759870 13px 16px)}.plan-art:after{left:38%;bottom:-62%;background:repeating-linear-gradient(-32deg,#94b079 0 14px,#c2d695 15px 19px)}.pilot i{left:67%}.exchange i{left:45%}.plan-browser .plan-arrow{position:absolute;z-index:4;top:45%;width:38px;height:38px;border-radius:50%;padding:0;line-height:1;font-size:28px;background:#163d30;color:white}.plan-arrow.prev{left:0}.plan-arrow.next{right:0}.plan-position{text-align:center;color:#4c6756}.plan-details .plan-art{border-radius:14px}.plan-details #price-total{font-size:1.5rem}.plan-details .plan-pay:disabled{opacity:.55}@media(max-width:520px){.plan-tile{width:73%}.plan-copy{padding:12px}.plan-art{height:112px}.plan-browser .plan-arrow{width:30px;height:34px}}@media(prefers-reduced-motion:reduce){.plan-tile{transition:none}}
+
+
+.aside .mobile-menu{display:none}
+@media(max-width:760px){
+ .shell{display:block}.shell>div,.content,.panel,.stack,.overgrid>*{min-width:0}
+ .shell .aside{position:relative;width:100%;height:auto;display:grid;grid-template-columns:1fr auto;align-items:center;padding:8px 16px;gap:0;background:#153e30}
+ .aside .brand{padding:0;font-size:1.65rem}
+ .aside .mobile-menu{display:flex;align-items:center;min-height:44px;border:1px solid #608273;border-radius:12px;padding:0 14px}
+ .shell .aside nav,.shell .aside footer{display:none}
+ .aside:has(.mobile-menu[aria-expanded=true]) :is(nav,footer){display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0;gap:5px}
+ .shell .aside nav button,.shell .aside footer button{min-height:44px;white-space:normal;padding:8px 10px;line-height:1.25}
+ .top{padding:10px 14px;gap:8px}.farm{flex:1;min-width:0;overflow-wrap:anywhere}.top .search{flex:1 0 100%;min-width:0}
+ .content{padding:16px 12px 32px}.panel{padding:14px}.pagehead,.sectionhead{flex-wrap:wrap;gap:10px}.pagehead h1{font-size:clamp(1.5rem,6vw,2rem)}
+ .table{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}.table table{width:max-content;min-width:100%}.table td,.table th{max-width:240px;overflow-wrap:anywhere}
+ .login{min-height:100svh;display:flex;flex-direction:column}.intro{padding:20px;gap:18px}.intro h1{font-size:2rem;margin:0 0 8px}.intro p{margin:0}.loginright{flex:1;padding:16px}.mode-access{width:100%;max-width:32rem}.mode-grid{grid-template-columns:1fr}.mode-card{min-height:64px}
+ .taskgrid,.ticket-layout,.report-grid{grid-template-columns:minmax(0,1fr)}.details{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+ .map{min-height:155px}.bar{flex-wrap:wrap}.form input,.form select,.form textarea,.search input{font-size:16px;max-width:100%;min-width:0}
+ dialog,dialog.wide{width:calc(100% - 16px);max-width:36rem;padding:16px;max-height:92dvh}
+ .plan-browser .plan-arrow{width:44px;height:44px}.plan-tile{width:72%}.plan-copy{padding:12px}.plan-copy button,.mode-card,.bar button,.pagehead button{min-height:44px}
+}
+</style></head><body><div id="app"></div><dialog id="modal"></dialog><div class="toast" id="toast" role="status"></div>
+<script>
+function validState(data) {
+  if (!data || typeof data !== 'object') return false;
+  const string = value => typeof value === 'string';
+  const list = (value, check) => Array.isArray(value) && value.every(check);
+  const finite = value => typeof value === 'number' && Number.isFinite(value);
+  if (![data.farm, data.region, data.name].every(string)) return false;
+  if (!list(data.fields, f => f && [f.id, f.crop, f.note, f.group].every(string) &&
+    finite(f.area) && f.area > 0 && typeof f.attention === 'boolean' &&
+    [f.yieldRate, f.cost].every(value => value === null || finite(value)))) return false;
+  if (data.livestockCustom !== undefined && !list(data.livestockCustom, group => group &&
+    [group.id,group.kind,group.species,group.name,group.location].every(string) &&
+    Number.isSafeInteger(group.count) && group.count > 0 && group.count <= 10000000)) return false;
+  if (data.passportRegisters !== undefined) {
+    const registers = data.passportRegisters;
+    if (!registers || typeof registers !== 'object' || Array.isArray(registers)) return false;
+    for (const [mode, sets] of Object.entries(registers)) {
+      if (!['plants','animals'].includes(mode) || !sets || typeof sets !== 'object' || Array.isArray(sets)) return false;
+      for (const [name, rows] of Object.entries(sets)) {
+        if (!['contracts','bank','persons'].includes(name) || !Array.isArray(rows) ||
+            !rows.every(row => row && string(row.id) && typeof row.primary === 'boolean' &&
+              Object.entries(row).every(([k,v]) => k === 'primary' || (string(v) && v.length <= 160))) ||
+            new Set(rows.map(row => row.id)).size !== rows.length ||
+            rows.filter(row => row.primary).length > 1) return false;
+      }
+    }
+  }
+  if (data.organizations !== undefined) {
+    const organizations = data.organizations;
+    if (!organizations || typeof organizations !== 'object' || Array.isArray(organizations)) return false;
+    for (const [mode, org] of Object.entries(organizations)) {
+      if (!['plants','animals'].includes(mode) || !org || typeof org !== 'object' || Array.isArray(org) ||
+          !Object.values(org).every(value => string(value) && value.length <= 160) ||
+          ![org.farm,org.region,org.director].every(value => string(value) && value.trim())) return false;
+    }
+  }
+  const fields = new Set(data.fields.map(f => f.id));
+  return fields.size === data.fields.length &&
+    list(data.tasks, t => t && [t.id,t.title,t.field,t.owner,t.date,t.priority,t.status,t.note].every(string) &&
+      (t.field === '' || fields.has(t.field)) &&
+      (t.mode === undefined || ['plants','animals'].includes(t.mode)) &&
+      (t.thread === undefined || list(t.thread, entry => entry && [entry.text,entry.kind,entry.author,entry.at].every(string) &&
+        (entry.file === null || entry.file && string(entry.file.name) && string(entry.file.data) && entry.file.data.length <= 204800))) && /^\d{4}-\d{2}-\d{2}$/.test(t.date) &&
+      ['К выполнению','В работе','Выполнено'].includes(t.status)) &&
+    new Set(data.tasks.map(t => t.id)).size === data.tasks.length &&
+    list(data.imports, i => i && [i.name,i.time].every(string) && Number.isSafeInteger(i.count));
+}
+
+function onlyTicketChanges(previous, next) {
+  const {tasks: oldTasks, ...oldData} = previous;
+  const {tasks: newTasks, ...newData} = next;
+  const equal = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+  const {animalTicketsSeeded: oldSeed, ...oldWorkspace} = oldData;
+  const {animalTicketsSeeded: newSeed, ...newWorkspace} = newData;
+  if (Object.keys(oldWorkspace).some(key => !equal(oldWorkspace[key],newWorkspace[key])) ||
+      Object.keys(newWorkspace).some(key => !(key in oldWorkspace)) ||
+      (oldSeed && !newSeed)) return false;
+  const before = new Map(oldTasks.map(task => [task.id,task]));
+  const after = new Map(newTasks.map(task => [task.id,task]));
+  for (const [id,old] of before) {
+    const updated = after.get(id);
+    if (!updated) return false;
+    const {thread: oldThread = [], ...oldRecord} = old;
+    const {thread: newThread = [], ...newRecord} = updated;
+    if (!equal(oldRecord,newRecord) || !equal(oldThread,newThread.slice(0,oldThread.length)) ||
+      newThread.slice(oldThread.length).some(entry => entry.kind !== 'message')) return false;
+  }
+  return newTasks.filter(task => !before.has(task.id)).every(task =>
+    (!oldSeed && newSeed && ['animal-1','animal-2'].includes(task.id) && task.mode === 'animals') ||
+    (task.queue === 'Диспетчерская' && !task.owner && task.status === 'К выполнению' &&
+    task.thread?.length === 1 && task.thread[0].kind === 'created'));
+}
+
+
+async function localWorkspace(options={}) {
+  const key=storageKey+'-workspace';
+  function access(){
+    try{
+      const current=JSON.parse(localStorage.getItem(key)||'{"version":0,"data":null}');
+      if(options.method!=='PUT')return Response.json(current);
+      const update=JSON.parse(options.body);
+      if(role==='observer')return Response.json({error:'Профиль доступен для просмотра'},{status:403});
+      if(new Blob([options.body]).size>1024*1024)return Response.json({error:'Превышен размер демоданных. Уменьшите вложения.'},{status:413});
+      if(!validState(update.data))return Response.json({error:'Проверьте данные'},{status:400});
+      if(current.version!==update.version)return Response.json({error:'Данные изменились в другой вкладке. Состояние обновлено.'},{status:409});
+      if(role==='accountant'&&current.data&&!onlyTicketChanges(current.data,update.data))return Response.json({error:'Бухгалтер может создавать заявки и добавлять сообщения'},{status:403});
+      const version=current.version+1;
+      localStorage.setItem(key,JSON.stringify({version,data:update.data}));
+      return Response.json({version});
+    }catch{
+      return Response.json({error:'Не удалось открыть или сохранить демоданные. Проверьте доступ к хранилищу браузера и свободное место.'},{status:503});
+    }
+  }
+  return options.method==='PUT'&&navigator.locks?navigator.locks.request(key,access):access();
+}
+
+'use strict';
+const app=document.querySelector('#app'), modal=document.querySelector('#modal'), toast=document.querySelector('#toast');
+const sections={home:['▦','Обзор хозяйства'],fields:['◇','Поля'],tasks:['✓','Задачи'],equipment:['▤','Техника'],passport:['▣','Агропаспорт'],analytics:['▥','Аналитика'],reports:['▧','Отчётность'],sources:['⌘','Интеграции']};
+const seedFields=[
+['12','Пшеница',430,false,'Сев завершён','Северное',3.6,18400],
+['17','Ячмень',360,true,'Нужен осмотр всходов','Северное',2.8,16200],
+['21','Рапс',515,false,'Подкормка завершена','Восточное',2.4,21800],
+['08','Рапс',480,false,'Проверена влажность почвы','Восточное',2.6,20500],
+['15','Овёс',390,true,'Проверить границы участка','Южное',2.9,14900],
+['20','Пшеница',410,false,'Культивация завершена','Южное',3.9,17900],
+['24','Горох',255,true,'Нужно проверить дренаж','Южное',2.1,15100]
+].map(([id,crop,area,attention,note,group,yieldRate,cost])=>({id,crop,area,attention,note,group,yieldRate,cost}));
+const seedTasks=[
+{ id:'1', title:'Осмотреть всходы ячменя', field:'17', owner:'Виктория Образцова', date:'2026-11-24', priority:'Высокий', status:'К выполнению', note:'Проверить всходы в северной части поля.' },
+{ id:'2', title:'Уточнить границы поля', field:'15', owner:'Екатерина Тестова', date:'2026-11-24', priority:'Высокий', status:'В работе', note:'Сверить площадь с журналом хозяйства.' },
+{ id:'3', title:'Проверить влажность почвы', field:'08', owner:'Виктория Образцова', date:'2026-11-24', priority:'Обычный', status:'К выполнению', note:'Записать замеры по контрольным точкам.' },
+{ id:'4', title:'Запланировать культивацию', field:'20', owner:'Александра Примерова', date:'2026-11-25', priority:'Обычный', status:'К выполнению', note:'Согласовать время с механизатором.' }];
+const date='2026-11-24', people=['Александра Примерова','Виктория Образцова','Екатерина Тестова'], statuses=['К выполнению','В работе','Выполнено'];
+const defaults={fields:seedFields,tasks:seedTasks,farm:'ООО «Зелёный огурец»',region:'Новосибирская область',name:'Александра Примерова',imports:[]};
+const storageKey='agroslon-static-v1:'+location.pathname.replace(/index\.html$/, '');
+let state=structuredClone(defaults), committed=structuredClone(defaults), signedIn=false;
+let role='manager', version=0, busy=false;
+const canEdit=()=>role==='manager';
+async function loadWorkspace(){
+  const response=await localWorkspace({cache:'no-store'});
+  const result=await response.json();
+  if(!response.ok)throw Error(result.error);
+  version=result.version;
+  state=committed=structuredClone(result.data||defaults);
+  state=structuredClone(committed);
+}
+async function enter(profile){
+  if(busy)return;
+  busy=true;
+  try{
+    await loadWorkspace();
+    role=profile;
+    signedIn=true;
+    try{sessionStorage.setItem(storageKey,role)}catch{}
+    go('home');
+  }catch(error){announce(error.message||'Кабинет недоступен')}
+  finally{busy=false}
+}
+let page='home', fieldFilter='all', taskFilter='all', noticeTimer;
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=value=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(value);
+const shortDate=value=>value.split('-').reverse().join('.');
+const total=()=>state.fields.reduce((sum,field)=>sum+field.area,0);
+const openToday=()=>state.tasks.filter(task=>task.date===date&&task.status!=='Выполнено');
+const findings=()=>state.fields.filter(field=>field.attention);
+const options=(values,selected)=>values.map(([key,label])=>'<option value="'+esc(key)+'" '+(key===selected?'selected':'')+'>'+esc(label)+'</option>').join('');
+const pairs=values=>values.map(value=>[value,value]);
+const btn=(label,action,value='',style='')=>!canEdit()&&(['newtask','inspect'].includes(action)||action==='go'&&value==='settings')?'':'<button type="button" class="'+style+'" data-do="'+action+'" data-value="'+esc(value)+'">'+esc(label)+'</button>';
+const badge=(value,warn=false)=>'<span class="pill '+(warn?'warn':'')+'">'+esc(value)+'</span>';
+const empty=message=>'<p class="empty">'+esc(message)+'</p>';
+const head=(title,description='',action='')=>'<div class="pagehead"><div><h1>'+esc(title)+'</h1>'+(description?'<p class="muted">'+esc(description)+'</p>':'')+'</div>'+action+'</div>';
+function announce(message){toast.textContent=message;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>toast.textContent='',3600)}
+async function save(){
+  try{
+    const response=await localWorkspace({method:'PUT',
+      headers:{'Content-Type':'application/json','X-Demo-Role':role},
+      body:JSON.stringify({version,data:state})});
+    const result=await response.json();
+    if(response.status===409)await loadWorkspace();
+    if(!response.ok)throw Error(result.error);
+    version=result.version;
+    committed=structuredClone(state);
+    return true;
+  }catch(error){
+    state=structuredClone(committed);
+    announce(error.message||'Не удалось сохранить изменения');
+    return false;
+  }
+}
+const shapes=[
+['0% 24%,28% 1%,44% 30%,14% 56%',21,28,'#456e51'],
+['31% 1%,64% 2%,59% 48%,46% 29%',51,18,'#87a875'],
+['67% 3%,100% 19%,86% 57%,62% 49%',79,28,'#bedb92'],
+['15% 61%,46% 37%,57% 55%,49% 100%,8% 100%',34,77,'#a5bf80'],
+['60% 54%,84% 63%,78% 100%,52% 100%',67,80,'#617f58'],
+['89% 62%,100% 30%,100% 100%,81% 100%',92,83,'#8fa871'],
+['0% 30%,13% 60%,6% 100%,0% 100%',5,68,'#78976f']];
+function map(interactive){
+  return '<div class="map" '+(interactive?'aria-label="Схема полей хозяйства"':'aria-hidden="true"')+'>'+shapes.map(([poly,x,y,color],i)=>{
+    const field=state.fields[i], styles='style="--plot-order:'+i+';--poly:'+poly+';--x:'+x+'%;--y:'+y+'%;--c:'+(interactive&&field?.attention?'#a9af6f':color)+'"';
+    return interactive&&field?'<button type="button" class="plot" '+styles+' data-do="field" data-value="'+esc(field.id)+'" aria-label="Поле № '+esc(field.id)+', '+esc(field.crop)+'"><span>№ '+esc(field.id)+'</span></button>':'<div class="plot" '+styles+'></div><div class="elephant-marker" style="left:'+x+'%;top:'+y+'%"><svg viewBox="0 0 64 48" aria-hidden="true"><path fill="currentColor" stroke="#e7f1d9" stroke-width="1.6" stroke-linejoin="round" d="M7 25C5 14 12 7 24 7c6 0 9 1 13 4 3-4 9-5 14-2 5 2 6 6 6 12v6c0 3 2 4 5 1 1 7-5 11-10 6-3-3-3-8-4-10l-3 1-1 15h-7l-2-12-9 1-2 11h-7l-1-12-3 11H7l2-17-4 6-3-2z"/><path d="M36 13c-4 2-4 11 1 14 5 0 8-6 8-12" fill="none" stroke="#a8bf9c" stroke-width="1.6"/><circle cx="50" cy="16" r="1.3" fill="#e7f1d9"/></svg></div>';
+  }).join('')+'<div class="lane"></div></div>';
+}
+function taskCards(items,green=false){return items.length?'<div class="taskgrid">'+items.map(t=>'<button class="task '+(green?'taskgreen':'')+'" data-do="task" data-value="'+esc(t.id)+'"><div>'+badge(t.status,t.priority==='Высокий')+'</div><h3>'+esc(t.title)+'</h3><p>'+esc(t.owner)+'</p><small>Поле № '+esc(t.field)+' · '+shortDate(t.date)+'</small></button>').join('')+'</div>':empty('Задач в этой подборке пока нет.')}
+function overview(){
+  const metrics=[['Площадь хозяйства',num(total())+' га',state.fields.length+' участков в реестре','fields'],['Требуют осмотра',findings().length+' уч.', 'Проверить состояние полей','attention'],['Задачи на сегодня',String(openToday().length),'Открытые задачи на '+shortDate(date),'today'],['Источники данных',String(state.imports.length),'Загрузок CSV в журнале','sources']];
+  return '<section class="hero"><small>Демонстрационное хозяйство · '+shortDate(date)+'</small><h1>Здравствуйте, '+esc(state.name.split(' ')[0])+'!</h1><p>Состояние полей и задачи хозяйства</p></section><div class="stats">'+metrics.map(([name,value,description,target])=>'<button class="metric" data-do="metric" data-value="'+target+'"><small>'+name+'</small><b>'+value+'</b><small>'+description+'</small></button>').join('')+'</div><div class="overgrid"><section class="panel"><div class="sectionhead"><h2>Поля хозяйства</h2>'+btn('Все поля','go','fields','link')+'</div>'+map(true)+'<div class="legend"><small>Схема участков · выберите поле, чтобы открыть карточку</small></div></section><section class="panel attention"><h2>Требуют осмотра</h2>'+ (findings().length?findings().slice(0,5).map(f=>'<button data-do="field" data-value="'+esc(f.id)+'"><span>№ '+esc(f.id)+' · '+esc(f.crop)+'<small>'+esc(f.note)+'</small></span>'+badge(num(f.area)+' га',true)+'</button>').join(''):empty('Нет полей на осмотр.'))+'</section></div><section class="tasksblock"><div class="sectionhead"><h2>Актуальные задачи</h2><div class="bar">'+btn('Все задачи','go','tasks','link')+btn('+ Задача','newtask','','primary')+'</div></div>'+taskCards(state.tasks.filter(t=>t.status!=='Выполнено').slice(0,4),true)+'</section>';
+}
+function table(headers,rows){return '<div class="table"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function fields(){const items=fieldFilter==='attention'?findings():state.fields;return head('Поля','Схема и реестр участков',btn('Импорт CSV','go','sources','primary'))+'<div class="stack"><div class="panel">'+map(true)+'<div class="legend"><small>На схеме первые семь участков. Все поля доступны в реестре ниже.</small></div></div><div class="panel"><div class="sectionhead"><h2>Реестр полей</h2><label>Состояние<select id="fieldFilter">'+options([['all','Все поля'],['attention','Требуют осмотра']],fieldFilter)+'</select></label></div>'+(items.length?table(['Поле','Культура','Площадь','Подразделение','Состояние'],items.map(f=>[btn('№ '+f.id,'field',f.id,'link'),esc(f.crop),num(f.area)+' га',esc(f.group),badge(f.attention?'Требует осмотра':'В порядке',f.attention)])):empty('По этому фильтру полей нет.'))+'</div></div>'}
+function tasks(){const items=taskFilter==='today'?openToday():state.tasks.filter(t=>taskFilter==='all'||taskFilter===t.status);return head('Задачи','Работы по полям, сроки и ответственные',btn('+ Задача','newtask','','primary'))+'<div class="sectionhead"><label>Показать<select id="taskFilter">'+options([['all','Все задачи'],['today','Открытые на сегодня'],...pairs(statuses)],taskFilter)+'</select></label></div>'+taskCards(items)}
+const machines=[['Трактор МТЗ-1221','В работе','20','Андрей Ковалёв'],['Комбайн ACROS 595','Готов к работе','12','Олег Морозов'],['Опрыскиватель Amazone UX','ТО','17','Ирина Соколова']];
+function equipment(){return head('Техника','Демонстрационный парк хозяйства')+'<div class="panel">'+table(['Машина','Состояние','Поле','Механизатор'],machines.map(([name,status,id,owner])=>[esc(name),badge(status,status==='ТО'),btn('№ '+id,'field',id,'link'),esc(owner)]))+'</div>'}
+function detail(items){return '<div class="details">'+items.map(([label,value])=>'<div><small>'+esc(label)+'</small><b>'+esc(value)+'</b></div>').join('')+'</div>'}
+function passport(){return head('Агропаспорт','Карточка хозяйства и сотрудники',btn('Изменить','go','settings'))+'<div class="stack"><section class="panel"><h2>'+esc(state.farm)+'</h2>'+detail([['Регион',state.region],['Руководитель',state.name],['Площадь',num(total())+' га'],['Участки',String(state.fields.length)]])+'</section><section class="panel"><h2>Команда</h2>'+table(['Сотрудник','Роль'],[[esc(state.name),'Руководитель'],[people[1],'Агроном'],[people[2],'Диспетчер']])+'</section></div>'}
+function analytics(){return head('Аналитика','Демонстрационные показатели по полям')+'<div class="panel">'+table(['Поле','Культура','Площадь','Урожайность','Затраты на гектар'],state.fields.map(f=>[btn('№ '+f.id,'field',f.id,'link'),esc(f.crop),num(f.area)+' га',f.yieldRate==null?'—':num(f.yieldRate)+' т/га',f.cost==null?'—':num(f.cost)+' ₽/га']))+'</div>'}
+function reports(){return head('Отчётность','Внутренние выгрузки хозяйства')+'<div class="stack"><section class="panel"><h2>Сводка по полям</h2><p class="muted">Участки, культуры, площадь, состояние и доступные показатели.</p>'+detail([['Полей',String(state.fields.length)],['Общая площадь',num(total())+' га']])+btn('Скачать CSV по полям','export','fields','primary')+'</section><section class="panel"><h2>Реестр задач</h2><p class="muted">Ответственные, сроки и текущие статусы.</p><br>'+btn('Скачать CSV по задачам','export','tasks','primary')+'</section></div>'}
+function sources(){return head('Интеграции','Загрузка данных и доступность внешних источников')+'<div class="stack"><section class="panel form"><h2>Импорт полей из CSV</h2><p class="muted">Добавляет поля в реестр. Совпавшие номера и строки с ошибками отклоняются. Поддерживается UTF‑8, разделитель — точка с запятой.</p><div>'+btn('Скачать шаблон','export','template')+'</div>'+(canEdit()?'<form class="form" id="importForm"><label>Файл CSV<input name="csv" type="file" accept=".csv,text/csv" required></label><div><button class="primary">Проверить и добавить поля</button></div><p id="feedback" role="alert"></p></form>':'<p class="muted">Импорт доступен руководителю.</p>')+'</section><section class="panel"><h2>Внешние источники</h2>'+table(['Источник','Состояние'],['1С','GPS / ГЛОНАСС','ЕФГИС ЗСН','ФГИС «Зерно»','ЕЦП АПК'].map(s=>[esc(s),badge('Не подключён')]))+'</section><section class="panel"><h2>Журнал загрузок</h2>'+(state.imports.length?table(['Файл','Записи','Время'],state.imports.map(i=>[esc(i.name),String(i.count),esc(i.time)])):empty('Загрузок пока нет.'))+'</section></div>'}
+function settings(){return head('Настройки','Профиль демонстрационного хозяйства')+'<form class="panel form" id="settingsForm"><label>Название хозяйства<input name="farm" required maxlength="100" value="'+esc(state.farm)+'"></label><label>Регион<input name="region" required maxlength="90" value="'+esc(state.region)+'"></label><label>Имя руководителя<input name="name" required maxlength="70" value="'+esc(state.name)+'"></label><div><button class="primary">Сохранить</button></div></form>'}
+function render(){
+  if(!signedIn){app.innerHTML='<main class="login"><section class="intro"><strong class="brand">агро<span>слон</span></strong><div><h1>Ваше хозяйство.<br>Все данные рядом.</h1><p>Поля, техника и команда в одном рабочем пространстве.</p></div>'+map(false)+'</section><section class="loginright"><div class="access"><h2>Вход в АгроСлон</h2><p>Откройте демонстрационный кабинет хозяйства. Выберите демонстрационный профиль. Руководитель редактирует записи, наблюдатель просматривает общую базу.</p>'+'<div class="form">'+btn('Руководитель','login','manager','primary')+btn('Наблюдатель','login','observer')+'</div>'+'</div></section></main>';return}
+  const views={home:overview,fields,tasks,equipment,passport,analytics,reports,sources,settings};
+  app.innerHTML='<div class="shell"><aside class="aside"><strong class="brand">агро<span>слон</span></strong><button type="button" class="mobile-menu" aria-expanded="false" aria-controls="cabinet-navigation">☰ Меню</button><nav id="cabinet-navigation" aria-label="Разделы кабинета">'+Object.entries(sections).map(([id,[icon,name]])=>'<button data-do="go" data-value="'+id+'" '+(id===page?'aria-current="page"':'')+'><span class="navicon" aria-hidden="true">'+icon+'</span>'+name+'</button>').join('')+'</nav><footer>'+btn('Обновить данные','refresh')+(canEdit()?btn('Настройки','go','settings'):'')+btn('Выход','logout')+'</footer></aside><div><header class="top"><div class="farm"><b>'+esc(state.farm)+'</b><br><small>'+esc(state.region)+'</small></div><form class="search" id="searchForm"><input type="search" name="query" aria-label="Поиск полей и задач" placeholder="Поиск поля или задачи" required><button>Найти</button></form><div class="profile"><div class="role"><b>'+esc(state.name)+'</b><br><small>'+(canEdit()?'Руководитель':'Наблюдатель')+' · Демо</small></div><span class="avatar" aria-hidden="true">'+esc(state.name.split(/\s+/).slice(0,2).map(s=>s[0]).join(''))+'</span></div></header><main class="content">'+views[page]()+'</main></div></div>';
+}
+function go(target){page=target;render();window.scrollTo(0,0)}
+function show(title,body){modal.innerHTML='<div class="sectionhead"><h2 id="dialogTitle">'+esc(title)+'</h2>'+btn('Закрыть','close','','link')+'</div>'+body;modal.setAttribute('aria-labelledby','dialogTitle');if(!modal.open)modal.showModal()}
+function showField(id){
+  const field=state.fields.find(f=>f.id===id);if(!field)return;
+  const related=state.tasks.filter(t=>t.field===id);
+  show('Поле № '+field.id+' · '+field.crop,badge(field.attention?'Требует осмотра':'В порядке',field.attention)+detail([['Площадь',num(field.area)+' га'],['Подразделение',field.group],['Последняя запись',field.note||'Нет записей'],['Задач',String(related.length)]])+'<div class="bar">'+btn('+ Задача по полю','newtask',id,'primary')+btn(field.attention?'Отметить осмотренным':'Отправить на осмотр','inspect',id)+'</div>'+(related.length?'<br><h3>Задачи по полю</h3>'+related.map(t=>btn(t.title,'task',t.id,'link')).join(''):''));
+}
+function taskForm(id='',field=''){
+  const t=state.tasks.find(x=>x.id===id)||{id:'',title:'',field,owner:people[1],date,priority:'Обычный',status:statuses[0],note:''};
+  if(!canEdit()){
+    if(t.id)show(t.title,detail([['Поле','№ '+t.field],['Ответственный',t.owner],['Срок',shortDate(t.date)],['Статус',t.status],['Описание',t.note||'—']]));
+    return;
+  }
+  show(t.id?'Задача':'Новая задача','<form class="form" id="taskForm"><input type="hidden" name="taskId" value="'+esc(t.id)+'"><label>Название<input name="title" required maxlength="100" value="'+esc(t.title)+'"></label><label>Поле<select required name="field">'+options([['','Выберите поле'],...state.fields.map(f=>[f.id,'№ '+f.id+' · '+f.crop])],t.field)+'</select></label><label>Ответственный<select name="owner">'+options(pairs([...new Set([state.name,...people,t.owner])]),t.owner)+'</select></label><div class="details"><label>Срок<input type="date" name="date" required value="'+esc(t.date)+'"></label><label>Приоритет<select name="priority">'+options(pairs(['Обычный','Высокий']),t.priority)+'</select></label></div><label>Статус<select name="status">'+options(pairs(statuses),t.status)+'</select></label><label>Описание<textarea name="note" maxlength="700">'+esc(t.note)+'</textarea></label><div><button class="primary">Сохранить задачу</button></div></form>');
+}
+function csvCell(value){let s=String(value??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+const fieldHeader=['Номер','Культура','Площадь','Подразделение','Требует осмотра'];
+function download(type){
+  const files={
+    fields:['agroslon-fields.csv',[fieldHeader.concat(['Урожайность т/га','Затраты руб/га']),...state.fields.map(f=>[f.id,f.crop,f.area,f.group,f.attention?'да':'нет',f.yieldRate,f.cost])]],
+    tasks:['agroslon-tasks.csv',[['Задача','Поле','Ответственный','Срок','Приоритет','Статус','Описание'],...state.tasks.map(t=>[t.title,t.field,t.owner,t.date,t.priority,t.status,t.note])]],
+    template:['agroslon-import-template.csv',[fieldHeader,['25','Пшеница','120.5','Северное','нет']]],
+  };
+  const [name,rows]=files[type], url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function parseCSV(text){
+  const rows=[];let row=[], cell='', quoted=false, closed=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++}else if(c==='"'){quoted=false;closed=true}else cell+=c;continue}
+    if(c===';'||c==='\n'||c==='\r'){
+      row.push(cell.trim());cell='';closed=false;
+      if(c!==';'){if(row.some(Boolean))rows.push(row);row=[];if(c==='\r'&&text[i+1]==='\n')i++}
+    }else if(c==='"'&&!cell&&!closed)quoted=true;
+    else if(c==='"'||closed)throw Error('Некорректные кавычки в CSV.');
+    else cell+=c;
+  }
+  if(quoted)throw Error('В CSV есть незакрытое поле в кавычках.');
+  row.push(cell.trim());if(row.some(Boolean))rows.push(row);
+  return rows;
+}
+async function importCSV(form){
+  const output=form.querySelector('#feedback'), file=form.elements.csv.files[0], submit=form.querySelector('button');
+  if(!file)return;
+  submit.disabled=true;output.textContent='';
+  try{
+    if(file.size>1024*1024)throw Error('Максимальный размер файла — 1 МБ.');
+    const rows=parseCSV(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()));
+    const header=rows.shift();
+    if(!header||header.join(';')!==fieldHeader.join(';'))throw Error('Заголовки CSV должны совпадать с шаблоном.');
+    if(!rows.length)throw Error('В файле нет полей.');
+    const ids=new Set(state.fields.map(f=>idKey(f.id))), errors=[], valid=[];
+    rows.forEach(([id,crop,rawArea,group,flag,...extra],i)=>{
+      const area=Number((rawArea||'').replace(',','.')), key=idKey(id||''), stateFlag=flag?.toLowerCase();
+      if(extra.length||!/^[0-9]{1,6}$/.test(id)||!crop||crop.length>60||!group||group.length>70||!Number.isFinite(area)||area<=0||!['да','нет'].includes(stateFlag))errors.push('Запись '+(i+1)+': проверьте номер, культуру, площадь, подразделение и признак осмотра.');
+      else if(ids.has(key))errors.push('Запись '+(i+1)+': поле № '+id+' уже существует.');
+      else{ids.add(key);valid.push({id,crop,area,group,attention:stateFlag==='да',note:'Импортировано из CSV',yieldRate:null,cost:null})}
+    });
+    if(errors.length)throw Error(errors.slice(0,8).join('\n')+(errors.length>8?'\nВсего ошибок: '+errors.length:''));
+    const name=file.name;
+    stagedImport={name,valid};
+    show('Проверка файла', '<p>Новых полей: '+valid.length+'</p>'+table(['Поле','Культура','Площадь'],valid.slice(0,8).map(f=>[esc(f.id),esc(f.crop),num(f.area)+' га']))+'<div class="gap-top">'+btn('Добавить в реестр','confirm-import','','primary')+'</div>');
+    submit.disabled=false;
+  }catch(error){output.textContent=error.message;submit.disabled=false}
+}
+function idKey(id){return id.replace(/^0+(?=\d)/,'')}
+document.addEventListener('click',async event=>{
+  const button=event.target.closest('[data-do]');if(!button||busy)return;
+  const {do:action,value}=button.dataset;
+  switch(action){
+    case 'login':await enter(value);break;
+    case 'logout':
+      signedIn=false;try{sessionStorage.removeItem(storageKey)}catch{}go('home');break;
+    case 'refresh': {
+      busy=true;
+      button.setAttribute('aria-busy','true');
+      const spinTime=matchMedia('(prefers-reduced-motion: no-preference)').matches?650:0;
+      const timer=new Promise(resolve=>setTimeout(resolve,spinTime));
+      try{await loadWorkspace();await timer;render();announce('Данные обновлены')}
+      catch(error){await timer;announce(error.message)}
+      finally{button.removeAttribute('aria-busy');busy=false}
+      break;
+    }
+    case 'go':fieldFilter='all';taskFilter='all';if(value==='sources')sourceTab=page==='fields'?'import':'catalog';go(value);break;
+    case 'metric':fieldFilter=value==='attention'?'attention':'all';taskFilter=value==='today'?'today':'all';go(({attention:'fields',today:'tasks'})[value]||value);break;
+    case 'close':modal.close();stagedImport=null;break;
+    case 'field':showField(value);break;
+    case 'inspect':{const f=state.fields.find(x=>x.id===value);if(f&&canEdit()){busy=true;f.attention=!f.attention;f.note=f.attention?'Отправлено на осмотр':'Осмотр завершён';await save();busy=false;render();showField(value)}break}
+    case 'newtask':taskForm('',value);break;
+    case 'task':taskForm(value);break;
+    case 'export':download(value);break;
+  }
+});
+document.addEventListener('change',event=>{
+  if(event.target.id==='fieldFilter'){fieldFilter=event.target.value;render();document.querySelector('#fieldFilter').focus()}
+  if(event.target.id==='taskFilter'){taskFilter=event.target.value;render();document.querySelector('#taskFilter').focus()}
+});
+document.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(busy)return;
+  const form=event.target, values=Object.fromEntries(new FormData(form));
+  if(form.id==='importForm'&&canEdit()){busy=true;try{await importCSV(form)}finally{busy=false}return}
+  if(form.id==='searchForm'){
+    const q=values.query.trim().toLowerCase();if(!q)return;
+    const matches=(text)=>text.toLowerCase().includes(q);
+    const found=[...(!isAnimal()&&role!=='accountant'?state.fields:[]).filter(f=>matches('№ '+f.id+' '+f.crop+' '+f.group)).map(f=>btn('Поле № '+f.id+' · '+f.crop,'field',f.id,'link')),...activeObjects().filter(o=>role!=='accountant'&&matches(o.name+' '+o.type)).map(o=>btn(o.name,'object',o.id,'link')),...ownTasks().filter(t=>matches(t.title+' '+t.owner)).map(t=>btn(t.title,'task',t.id,'link'))];
+    show('Результаты поиска',found.length?'<div class="stack">'+found.join('')+'</div>':empty('Ничего не найдено.'));return;
+  }
+  if(form.id==='taskForm'&&canEdit()){
+    values.id=values.taskId;
+    delete values.taskId;
+    values.title=values.title.trim();
+    if(!values.title){form.elements.title.value='';form.elements.title.reportValidity();return}
+    const index=state.tasks.findIndex(t=>t.id===values.id);
+    if(index>=0)state.tasks[index]=values;
+    else{values.id=globalThis.crypto?.randomUUID?.()||String(Date.now());state.tasks.unshift(values)}
+    busy=true;const stored=await save();busy=false;modal.close();render();if(stored)announce('Задача сохранена');return;
+  }
+  if(form.id==='settingsForm'&&canEdit()){
+    for(const key of ['farm','region','name']){
+      values[key]=values[key].trim();
+      if(!values[key]){form.elements[key].value='';form.elements[key].reportValidity();return}
+    }
+    if(isAnimal()){state.animalFarm=values.farm;delete values.farm}Object.assign(state,values);busy=true;const stored=await save();busy=false;render();if(stored)announce('Настройки сохранены');
+  }
+});
+/* Farm modes, operational records and request queue. */
+const profiles={manager:'Руководитель',observer:'Наблюдатель',accountant:'Бухгалтер'};
+const farmModes={plants:'Растениеводство',animals:'Животноводство'};
+let farmMode='plants', passportTab='company', sourceTab='catalog';
+const animalFarm='ООО «Северная ферма»';
+const objects=[
+ {id:'greenhouse',mode:'plants',name:'Теплица № 1',type:'Теплица',site:'Южное отделение',size:'1 200 м²',status:'В работе',sensors:'Температура, влажность воздуха, влажность субстрата'},
+ {id:'shed',mode:'plants',name:'Ангар № 2',type:'Хранение техники',site:'Центральная площадка',size:'720 м²',status:'В работе',sensors:'Датчик открытия ворот'},
+ {id:'silo',mode:'plants',name:'Зернохранилище',type:'Склад',site:'Восточное отделение',size:'900 т',status:'В работе',sensors:'Температура и влажность зерна'},
+ {id:'coop-a',mode:'animals',name:'Птичник А',type:'Птичник',site:'Северная площадка',size:'1 240 птиц',status:'В работе',sensors:'Температура 22 °C, влажность 61%, CO₂ 860 ppm'},
+ {id:'coop-b',mode:'animals',name:'Птичник Б',type:'Птичник',site:'Северная площадка',size:'960 птиц',status:'Требует осмотра',sensors:'Температура 25 °C, влажность 68%, CO₂ 1 120 ppm'},
+ {id:'feed',mode:'animals',name:'Склад кормов',type:'Склад',site:'Хозяйственная площадка',size:'18,4 т',status:'В работе',sensors:'Весовой датчик, температура и влажность'},
+ {id:'egg',mode:'animals',name:'Склад яиц',type:'Холодильный склад',site:'Хозяйственная площадка',size:'8 240 шт.',status:'В работе',sensors:'Температура 8 °C, открытие двери'}
+];
+const batches=[
+ ['КР-261120-01','Пшеница фуражная','feed','12,4 т','20.11.2026'],
+ ['КР-261122-02','Комбикорм для несушек','feed','6,0 т','22.11.2026'],
+ ['КР-261121-03','Силос для КРС','feed','214 т','21.11.2026'],
+ ['КР-261124-04','Комбикорм для свиней','feed','9,8 т','24.11.2026'],
+ ['КР-261124-05','Сено для овец и коз','feed','18,2 т','24.11.2026']
+];
+const plantEquipment=[
+ ['Трактор МТЗ-1221','Трактор','MTZ-1221-09741','В работе','Поле № 20'],
+ ['Комбайн ACROS 595','Комбайн','AC595-002983','Готов','Ангар № 2'],
+ ['Опрыскиватель Amazone UX','Опрыскиватель','UX-347201','ТО','Восточное отделение'],
+ ['Контроллер полива','Автоматика','IRR-150028','В работе','Теплица № 1']
+];
+const animalEquipment=[
+ ['Вентиляционный блок','Вентиляция','VENT-26-0041','Требует осмотра','Птичник Б'],
+ ['Линия кормления','Кормление','FEED-26-0062','В работе','Птичник А'],
+ ['Сортировщик яиц','Склад','SORT-26-0016','В работе','Склад яиц'],
+ ['Доильная установка','Молочный блок','MILK-26-0017','В работе','Коровник № 1'],
+ ['Весовая платформа','Откорм','SCALE-26-0189','Готов','Корпус откорма КРС'],
+ ['Станция кормления','Кормление','PIG-26-0004','В работе','Свинарник № 1'],
+ ['Идентификатор животных','Учёт поголовья','RFID-26-0036','Готов','Овчарня']
+];
+const animalTickets=[
+ {id:'animal-1',mode:'animals',title:'Проверить вентиляцию',field:'',object:'coop-b',queue:'Инженерная служба',owner:'Андрей Ковалёв',date:'2026-11-25',priority:'Высокий',status:'В работе',note:'Проверить вентиляторы после роста температуры.',thread:[]},
+ {id:'animal-2',mode:'animals',title:'Сверить остатки кормов',field:'',object:'feed',queue:'Склад',owner:'',date:'2026-11-25',priority:'Обычный',status:'К выполнению',note:'Сверить партии с журналом поступлений.',thread:[]}
+];
+const demoCompanies={plants:['Растениеводство и хранение урожая','Новосибирская область, Новосибирский район','Демо: 5400000000','Демо: 540001001'],animals:['Животноводство и хранение кормов','Новосибирская область, Коченёвский район','Демо: 5400000001','Демо: 540002001']};
+const queues=['Диспетчерская','Полевые работы','Инженерная служба','Животноводство','Склад','Бухгалтерия'];
+const staff=[['Виктория Образцова','Агроном'],['Екатерина Тестова','Диспетчер'],['Андрей Ковалёв','Инженер'],['Мария Орлова','Бухгалтер'],['Ольга Смирнова','Зоотехник']];
+const farmName=()=>organization().farm;
+const objectById=id=>registryObjects().find(item=>item.id===id);
+const isAnimal=()=>farmMode==='animals';
+const activeObjects=()=>registryObjects().filter(item=>item.mode===farmMode && (!isAnimal()||livestockKind==='all'||!item.kind||item.kind===livestockKind));
+const staffForMode=()=>staff.filter(([,position])=>position!==(isAnimal()?'Агроном':'Зоотехник'));
+const ownTasks=()=>state.tasks.filter(t=>(t.mode||'plants')===farmMode);
+const canDiscuss=()=>role==='manager'||role==='accountant';
+const who=()=>role==='accountant'?'Мария Орлова':organization().director;
+const taskTarget=t=>t.field?'Поле № '+t.field:objectById(t.object)?.name||'Хозяйство';
+const sum=(items,fn)=>items.reduce((value,item)=>value+fn(item),0);
+const farmIcons={
+ plants:'<svg viewBox="0 0 48 48" focusable="false"><path d="M22 44h4V27c0-5 2-8 5-11l-3-2c-2 2-3 4-4 6-1-2-2-4-4-6l-3 2c3 3 5 6 5 11v17Z"/><path d="M24 4c5 6 5 11 0 16-5-5-5-10 0-16ZM9 14c8 0 13 4 13 11-8 0-13-4-13-11Zm30 0c0 7-5 11-13 11 0-7 5-11 13-11ZM7 26c9-1 15 3 15 11-9 0-15-4-15-11Zm34 0c0 7-6 11-15 11 0-8 6-12 15-11Z"/></svg>',
+ animals:'<svg viewBox="0 0 48 48" focusable="false"><path d="M14 12c-1-3 1-6 4-4 0-3 4-4 5-1 2-1 4 1 3 4 3 3 3 7 2 10l4 2c5 0 9-4 11-8 2 8-1 15-6 20-3 3-7 5-12 5v3h5v3H19v-3h3v-3c-8-1-13-6-13-14 0-3 1-6 2-8l-6-2 6-3 3-1Z"/></svg>'
+};
+const card=(title,body)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
+const rowText=values=>values.map(esc);
+const statusBadge=value=>badge(value,/осмотр|ТО|К выполнению/.test(value));
+const panelHeading=(title,action)=>'<div class="sectionhead"><h2>'+esc(title)+'</h2>'+action+'</div>';
+const groupTable=(headers,rows)=>rows.length?table(headers,rows):empty('В этой подборке записей пока нет.');
+const ticketDate=value=>new Date(value).toLocaleString('ru-RU',{timeZone:'Asia/Novosibirsk',dateStyle:'short',timeStyle:'short'});
+const choices=(key,entries,current)=>'<div class="bar tabs" role="group">'+Object.entries(entries).map(([value,label])=>'<button type="button" data-do="'+key+'" data-value="'+value+'" aria-pressed="'+(value===current)+'">'+esc(label)+'</button>').join('')+'</div>';
+function setDemoSession(){
+ try{sessionStorage.setItem(storageKey,JSON.stringify({role,mode:farmMode}));localStorage.setItem(storageKey+'-farm',farmMode)}catch{}
+}
+function restoreSession(){
+ try{
+  const saved=sessionStorage.getItem(storageKey);
+  if(!saved)return;
+  const selection=saved.startsWith('{')?JSON.parse(saved):{role:saved,mode:'plants'};
+  if(!profiles[selection.role]||!farmModes[selection.mode])return;
+  void enter(selection.mode,selection.role);
+ }catch{}
+}
+loadWorkspace=async function(){
+ const response=await localWorkspace({cache:'no-store'}), result=await response.json();
+ if(!response.ok)throw Error(result.error);
+ version=result.version;
+ const source=result.data||defaults;
+ committed=structuredClone({...defaults,...source});
+ if(!source.animalTicketsSeeded){
+   committed.tasks.push(...structuredClone(animalTickets));
+   committed.animalTicketsSeeded=true;
+ }
+ state=structuredClone(committed);
+};
+enter=async function(mode,profile='manager'){
+ if(busy||!farmModes[mode])return;
+ busy=true;
+ try{await loadWorkspace();farmMode=mode;role=profile;signedIn=true;setDemoSession();go(role==='accountant'?'analytics':'home')}
+ catch(error){announce(error.message||'Кабинет недоступен')}
+ finally{busy=false}
+};
+function sectionsForRole(){
+ const all={...sections,fields:['◇',isAnimal()?'Поголовье и объекты':'Поля и объекты'],equipment:['▤','Техника и оборудование']};
+ return role==='accountant'?Object.fromEntries(['home','analytics','reports','tasks','passport'].map(key=>[key,all[key]])):all;
+}
+render=function(){
+ if(!signedIn){
+  app.innerHTML='<main class="login"><section class="intro"><strong class="brand">агро<span>слон</span></strong><div><h1>Ваше хозяйство.<br>Все данные рядом.</h1><p>Поля, животные, оборудование и команда в одном рабочем пространстве.</p></div>'+map(false)+'</section><section class="loginright"><div class="access mode-access"><small>Демоверсия · изменения сохраняются в этом браузере</small><h2>Какое у вас хозяйство?</h2><div class="mode-grid">'+Object.entries(farmModes).map(([key,label])=>'<button class="mode-card" data-do="login" data-value="'+key+'"><span class="mode-icon" aria-hidden="true">'+farmIcons[key]+'</span><strong>'+label+'</strong><small>'+(key==='animals'?'Стада, фермы и корма':'Культуры, поля и теплицы')+'</small></button>').join('')+'</div></div></section></main>';return;
+ }
+ const views={home:overview,fields,tasks,equipment,passport,analytics,reports,sources,settings,profile:profilePage};
+ const menu=sectionsForRole();
+ if(!menu[page]&&!['profile','settings'].includes(page))page='home';
+ app.innerHTML='<div class="shell"><aside class="aside"><strong class="brand">агро<span>слон</span></strong><button type="button" class="mobile-menu" aria-expanded="false" aria-controls="cabinet-navigation">☰ Меню</button><nav id="cabinet-navigation" aria-label="Разделы кабинета">'+Object.entries(menu).map(([id,[icon,name]])=>'<button data-do="go" data-value="'+id+'" '+(id===page?'aria-current="page"':'')+'><span class="navicon" aria-hidden="true">'+icon+'</span>'+name+'</button>').join('')+'</nav><footer>'+'<button type="button" data-do="refresh" aria-label="Обновить данные"><span class="refresh-icon" aria-hidden="true">↻</span>Обновить данные</button>'+btn('Выход','logout')+'</footer></aside><div><header class="top"><div class="farm"><b>'+esc(farmName())+'</b><br><small>'+esc(organization().region)+'</small></div><form class="search" id="searchForm"><input type="search" name="query" aria-label="Поиск объектов и задач" placeholder="Поиск объектов и задач" required><button type="submit" class="search-submit" aria-label="Найти"><span aria-hidden="true"></span></button></form><button class="profile" data-do="go" data-value="profile" aria-label="Открыть профиль"><span aria-hidden="true">'+esc(who().trim().split(/\s+/).slice(0,2).map(part=>Array.from(part)[0]).join('').toLocaleUpperCase('ru-RU'))+'</span></button></header><main class="content">'+views[page]()+'</main></div></div>';
+};
+function profilePage(){
+ return head('Профиль','Демонстрационные роли и рабочие пространства',btn('Тарифы','pricing','','primary'))+'<div class="stack">'+card('Ваш профиль',detail([['Имя',who()],['Роль',profiles[role]],['Хозяйство',farmName()],['Специализация',farmModes[farmMode]]])+choices('role',profiles,role))+card('Хозяйство',choices('mode',farmModes,farmMode)+(canEdit()?btn('Настройки профиля хозяйства','go','settings','link'):''))+'</div>';
+}
+function objectTable(){
+ return groupTable(['Объект','Тип','Площадка','Вместимость / размер','Состояние'],activeObjects().map(o=>[btn(o.name,'object',o.id,'link'),...rowText([o.type,o.site,o.size]),statusBadge(o.status)]));
+}
+function showObject(id){
+ const o=objectById(id);if(!o||o.mode!==farmMode)return;
+ const related=ownTasks().filter(t=>t.object===id);
+ show(o.name,detail([['Тип',o.type],['Площадка',o.site],['Размер / вместимость',o.size],['Состояние',o.status],['Датчики · учебные данные',o.sensors],['Заявок по объекту',String(related.length)]])+(canDiscuss()?btn('Создать заявку','ticket',id,'primary'):'')+(related.length?'<h3 class="gap-top">Заявки по объекту</h3>'+related.map(t=>btn(t.title,'task',t.id,'link')).join(''):''));
+}
+const originalFields=fields;
+fields=function(){
+ if(!isAnimal())return originalFields().replace('Схема и реестр участков','Карта, участки, теплицы и хранение')+'<div class="gap-top">'+card('Теплицы, ангары и склады',objectTable())+'</div>';
+ const rows=livestockRegistry();
+ return head('Поголовье и объекты','Группы животных, размещение и учёт поголовья',canEdit()?btn('+ Добавить группу','add-livestock','','primary'):'')+'<div class="stack">'+card('Виды животных',livestockFilter())+card('Группы поголовья',groupTable(['Группа','Вид','Размещение','Поголовье','Источник'],rows.map(g=>[esc(g.name),esc(g.species||livestockKinds[g.kind]),g.site?btn(objectById(g.site).name,'object',g.site,'link'):esc(g.location),num(g.count),badge(g.species?'Ручная запись':'Учебная группа')])))+card('Объекты животноводства',objectTable())+'</div>';
+};
+showField=function(id){
+ const f=state.fields.find(x=>x.id===id);if(!f||isAnimal())return;
+ const demo=seedFields.some(x=>x.id===id);
+ const related=ownTasks().filter(t=>t.field===id);
+ show('Поле № '+f.id+' · '+f.crop,statusBadge(f.attention?'Требует осмотра':'В порядке')+detail([
+ ['Площадь',num(f.area)+' га'],['Подразделение',f.group],['Запись по полю',f.note||'Нет записей'],['Источник записи',demo?'Учебный реестр':'Импорт CSV'],
+ ['Датчики',demo?(f.id==='17'?'Влажность почвы ВП‑17 · 24%; температура ТП‑17 · 12 °C':'Влажность и температура почвы · учебные показания'):'Не добавлены'],
+ ['Урожайность',f.yieldRate==null?'Нет данных':num(f.yieldRate)+' т/га'],['Затраты',f.cost==null?'Нет данных':num(f.cost)+' ₽/га']
+ ])+'<div class="bar">'+(canDiscuss()?btn('Создать заявку','newtask',id,'primary'):'')+btn(f.attention?'Отметить осмотренным':'Отправить на осмотр','inspect',id)+btn('К реестру полей','field-registry','','link')+'</div>'+(related.length?'<h3 class="gap-top">Заявки по полю</h3>'+related.map(t=>btn(t.title,'task',t.id,'link')).join(''):''));
+};
+overview=function(){
+ const work=ownTasks(), active=work.filter(t=>t.status!=='Выполнено');
+ const metrics=isAnimal()?[['Поголовье',num(sum(livestockRegistry(),g=>g.count))+' гол.','По выбранному виду животных','fields'],['Группы поголовья',livestockRegistry().length,'В реестре хозяйства','fields'],['Учебные расходы',num(sum(animalLedger(dateRange('week'),selectedGroups()),r=>r.cost))+' ₽','За последние семь дней','analytics'],['Открыто заявок',active.length,'По всему хозяйству','tasks']]:
+ [['Площадь хозяйства',num(total())+' га',state.fields.length+' участков','fields'],['Требуют осмотра',findings().length+' уч.','Состояние полей','fields'],['Открыто заявок',active.length,'Очереди подразделений','tasks'],['Расходы на гектар',plantIndicators().average==null?'—':num(plantIndicators().average)+' ₽','По полям с учётом затрат','analytics']];
+ const cards=metrics.map(([label,value,caption,target])=>'<button class="metric" data-do="go" data-value="'+target+'"><small>'+label+'</small><b>'+value+'</b><small>'+caption+'</small></button>').join('');
+ const body=isAnimal()?'<div class="stack">' +card('Виды животных',livestockFilter())+card('Объекты хозяйства',objectTable())+'</div>':'<div class="overgrid"><section class="panel">'+panelHeading('Поля хозяйства',btn('Реестр полей','go','fields','link'))+map(true)+'</section><section class="panel attention"><h2>Требуют осмотра</h2>'+(findings().length?findings().slice(0,5).map(f=>'<button data-do="field" data-value="'+esc(f.id)+'"><span>№ '+esc(f.id)+' · '+esc(f.crop)+'<small>'+esc(f.note)+'</small></span>'+badge(num(f.area)+' га',true)+'</button>').join(''):empty('Нет полей на осмотр.'))+'</section></div>';
+ if(role==='accountant')return head('Обзор для бухгалтера',farmName())+'<div class="stats">'+cards+'</div>'+card('Финансы и выгрузки','<div class="bar">'+btn('Открыть аналитику','go','analytics','primary')+btn('Открыть отчётность','go','reports')+'</div>');
+ return '<section class="hero"><small>'+esc(farmModes[farmMode])+' · Учебное хозяйство</small><h1>'+esc(farmName())+'</h1><p>'+(isAnimal()?'Поголовье, площадки и производство':'Поля, объекты и работы хозяйства')+'</p></section><div class="stats">'+cards+'</div>'+body+'<section class="tasksblock">'+panelHeading('Открытые заявки',btn('Все заявки','go','tasks','link'))+taskCards(active.slice(0,4),true)+'</section>';
+};
+equipment=function(){
+ const inventory=isAnimal()?animalEquipment:plantEquipment;
+ return head('Техника и оборудование','Реестр оборудования и материалов')+'<div class="stack">'+card('Парк оборудования',table(['Наименование','Тип','Серийный номер','Статус','Размещение'],inventory.map(([name,type,serial,status,site])=>[...rowText([name,type,serial]),statusBadge(status),esc(site)])))+(isAnimal()?card('Партии кормов',table(['Номер партии','Корм','Склад','Остаток','Поступление'],batches.map(([id,name,site,stock,date])=>[...rowText([id,name]),btn(objectById(site).name,'object',site,'link'),...rowText([stock,date])]))):card('Складские объекты',groupTable(['Объект','Размещение','Вместимость'],activeObjects().filter(o=>o.id!=='greenhouse').map(o=>[btn(o.name,'object',o.id,'link'),...rowText([o.site,o.size])]))) )+'</div>';
+};
+const orgSections={
+ company:['Организация',{farm:'Название хозяйства',fullName:'Полное наименование',code:'Внутренний код',parentOrg:'Головная организация',okpo:'ОКПО',note:'Примечание',activity:'Основная деятельность',director:'Руководитель',inn:'ИНН',kpp:'КПП',ogrn:'ОГРН'}],
+ locations:['Расположение',{region:'Регион',legal:'Юридический адрес',actual:'Фактический адрес',delivery:'Адрес доставки',site:'Производственная площадка'}],
+ contacts:['Контакты',{phone:'Телефон приёмной',fax:'Факс',email:'Общая почта',accounts:'Почта бухгалтерии',hours:'Часы работы'}],
+ bank:['Банковские реквизиты',{bank:'Банк',bik:'БИК',account:'Расчётный счёт',correspondent:'Корреспондентский счёт'}],
+};
+function organization(){
+ const [activity,site,inn,kpp]=demoCompanies[farmMode];
+ return {farm:isAnimal()?state.animalFarm||animalFarm:state.farm,activity,site,inn,kpp,
+ director:state.name,region:state.region,legal:'',ogrn:'',phone:'',email:'',accounts:'',
+ hours:'Пн–пт, 09:00–18:00 по местному времени',bank:'Учебный банк',bik:'Демо: 000000000',account:'',correspondent:'',
+ ...state.organizations?.[farmMode]};
+}
+passport=function(){
+ const org=organization(), labels=Object.fromEntries(Object.entries(orgSections).map(([key,[title]])=>[key,title]));
+ labels.contracts='Договоры';labels.persons='Контактные лица';labels.staff='Сотрудники';
+ const body=passportRegisters[passportTab]?registerBody(passportTab):passportTab==='staff'?table(['Должность','Сотрудник'],[['Руководитель',org.director],...staffForMode().map(([name,position])=>[position,name])].map(rowText)):
+ detail(Object.entries(orgSections[passportTab][1]).map(([key,label])=>[label,org[key]||'Не указано']));
+ const sites=registryObjects().filter(o=>o.mode===farmMode);
+ const operations=passportTab==='locations'?card('Производственные объекты',table(['Объект','Площадка','Назначение'],sites.map(o=>rowText([o.name,o.site,o.type])))):'';
+ return head('Агропаспорт',org.farm,canEdit()?btn('Редактировать','go','settings'):'')+'<div class="stack">'+choices('passport-tab',labels,passportTab)+card(labels[passportTab],body)+operations+'</div>';
+};
+function plantIndicators(){
+ const recorded=state.fields.filter(f=>Number.isFinite(f.cost)), area=sum(recorded,f=>f.area), cost=sum(recorded,f=>f.area*f.cost);
+ return {area,cost,average:area?cost/area:null};
+}
+function cropRows(){
+ const rows=new Map();
+ for(const f of state.fields){
+  const item=rows.get(f.crop)||{area:0,covered:0,cost:0,harvest:0,yieldArea:0};
+  item.area+=f.area;
+  if(Number.isFinite(f.cost)){item.cost+=f.cost*f.area;item.covered+=f.area}
+  if(Number.isFinite(f.yieldRate)){item.harvest+=f.yieldRate*f.area;item.yieldArea+=f.area}
+  rows.set(f.crop,item);
+ }
+ return Array.from(rows,([label,item])=>[label,item.area,item.yieldArea?item.harvest/item.yieldArea:null,item.covered?item.cost/item.covered:null,item.covered?item.cost:null]);
+}
+function chart(title,rows,unit){
+ const max=Math.max(1,...rows.map(([,value])=>value));
+ return card(title,'<div class="bars">'+rows.map(([label,value])=>'<div><div class="barlabel"><span>'+esc(label)+'</span><b>'+num(value)+' '+esc(unit)+'</b></div><div class="track" aria-hidden="true"><i style="width:'+Math.min(100,value/max*100)+'%"></i></div></div>').join('')+'</div>');
+}
+const subscriptionPlans=[
+ {title:'Пилот',summary:'Знакомство с системой',terms:'Фиксированная стоимость при любой площади хозяйства.',price:'3 000 ₽ / месяц',art:'pilot'},
+ {title:'Основной',summary:'Управление хозяйством',terms:'Реестры, задачи, аналитика и отчётность. Минимальная расчётная площадь — 100 га.',price:'10 ₽/га в месяц',art:'standard'},
+ {title:'Основной + ЕЦП',summary:'Основной тариф с обменом данными',terms:'Условия основного тарифа и 5 000 ₽ в месяц за обмен с ЕЦП. Интеграция запланирована.',price:'10 ₽/га + 5 000 ₽/мес.',art:'exchange'}
+];
+let planIndex=1, quoteArea=0;
+function planArtwork(plan){
+ return '<div aria-hidden="true" class="plan-art '+plan.art+'"><i></i><b></b></div>';
+}
+function pricingDialog(){
+ quoteArea=isAnimal()?0:Math.round(total());
+ planIndex=1;
+ modalWide('Тарифы','<div class="plan-browser"><button class="plan-arrow prev" aria-label="Предыдущий тариф">‹</button><div class="plan-deck">'+subscriptionPlans.map((plan,i)=>'<article class="plan-tile" data-index="'+i+'">'+planArtwork(plan)+'<div class="plan-copy"><h3>'+plan.title+'</h3><small>'+plan.summary+'</small><strong>'+plan.price+'</strong><button class="primary plan-pick">Выбрать</button></div></article>').join('')+'</div><button class="plan-arrow next" aria-label="Следующий тариф">›</button></div><p class="plan-position" aria-live="polite"></p>');
+ positionPlans();
+}
+function positionPlans(){
+ modal.querySelectorAll('.plan-tile').forEach((card,index)=>{
+ const offset=(index-planIndex+3)%3;
+ card.dataset.place=['center','right','left'][offset];card.inert=offset!==0;card.setAttribute('aria-hidden',String(offset!==0));card.querySelector('button').disabled=offset!==0;
+ });
+ modal.querySelector('.plan-position').textContent=subscriptionPlans[planIndex].title+' · '+(planIndex+1)+' из 3';
+}
+function turnPlan(step){planIndex=(planIndex+step+3)%3;positionPlans();}
+function planDetails(){
+ const plan=subscriptionPlans[planIndex];
+ modalWide(plan.title,'<div class="plan-details form stack">'+planArtwork(plan)+'<p>'+plan.terms+'</p>'+(planIndex?'<label>Площадь хозяйства, га<input type="number" id="price-area" min="0" max="1000000" step="1" value="'+quoteArea+'"></label><input aria-label="Изменить площадь ползунком" id="price-slider" type="range" min="0" max="'+Math.max(10000,quoteArea)+'" value="'+quoteArea+'"><small>'+plan.price+'</small>':'')+'<strong id="price-total" aria-live="polite"></strong><div class="bar"><button class="primary plan-pay" '+(planIndex===2?'disabled':'')+'>'+(planIndex===2?'Скоро':'Оплатить · демо')+'</button><button class="plan-back">К тарифам</button></div></div>');
+ updateQuote();
+}
+function updateQuote(target){
+ const area=modal.querySelector('#price-area'),slider=modal.querySelector('#price-slider');
+ if(target&&target===slider)area.value=slider.value;
+ const value=area?area.valueAsNumber:0;
+ const valid=Number.isInteger(value)&&value>=0&&value<=1000000;
+ if(valid&&area){quoteArea=value;slider.max=Math.max(10000,value,Number(slider.max));slider.value=value;}
+ const price=planIndex===0?3000:10*Math.max(100,value)+(planIndex===2?5000:0);
+ modal.querySelector('#price-total').textContent=valid?num(price)+' ₽ / месяц':'Укажите площадь от 0 до 1 000 000 га';
+ modal.querySelector('.plan-pay').disabled=!valid||planIndex===2;
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button');if(!button)return;
+ if(button.dataset.do==='pricing')pricingDialog();
+ else if(button.matches('.plan-arrow'))turnPlan(button.matches('.next')?1:-1);
+ else if(button.matches('.plan-pick'))planDetails();
+ else if(button.matches('.plan-back')){
+ const index=planIndex,area=quoteArea;pricingDialog();planIndex=index;quoteArea=area;positionPlans();modal.querySelector('[data-place="center"] button').focus();
+ }else if(button.matches('.plan-pay')){
+ const amount=modal.querySelector('#price-total').textContent;
+ modalWide('Демонстрационная оплата','<p>Вы выбрали тариф «'+subscriptionPlans[planIndex].title+'» за '+amount+'. Демонстрация завершена. Списаний нет.</p>');
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(!modal.open||!modal.querySelector('.plan-browser')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();turnPlan(e.key==='ArrowLeft'?-1:1);modal.querySelector(e.key==='ArrowLeft'?'.prev':'.next').focus();
+});
+document.addEventListener('input',e=>{if(['price-area','price-slider'].includes(e.target.id))updateQuote(e.target)});
+
+analytics=function(){
+ const period=isAnimal()?timeframeControls('analysis-period',reportingPeriod):'';
+ return head('Аналитика',isAnimal()?'Поголовье и выпуск продукции':'Урожай сезона 2026 · учебные данные',btn('Скачать аналитический отчёт','analysis-download','','primary'))+
+ '<div class="stack">'+period+'<div class="stack" id="analysis-content">'+(isAnimal()?animalAnalytics(reportingPeriod):plantAnalytics())+'</div></div>';
+};
+function saveAnalysis(){
+ const content=document.getElementById('analysis-content').cloneNode(true);
+ for(const button of content.querySelectorAll('button')){
+  if(button.closest('td'))button.replaceWith(button.textContent);
+  else button.remove();
+ }
+ const dates=dateRange(reportingPeriod);
+ const subtitle=[farmName(),isAnimal()?'Животноводство · '+livestockKinds[livestockKind]:'Растениеводство',isAnimal()?periodChoices[reportingPeriod]+' · '+displayRange(dates):'Сезон 2026','Учебные данные'].map(esc).join(' &nbsp;·&nbsp; ');
+ const css='*{box-sizing:border-box}body{max-width:960px;margin:36px auto;padding:0 20px;color:#183a2b;font:16px/1.5 system-ui,sans-serif}h1,h2,h3{line-height:1.2}header{border-bottom:3px solid #458454;padding-bottom:18px}.panel{padding:16px 0;border-bottom:1px solid #cddbd0}.details,.season-inputs{display:grid;gap:8px}.details strong,.details span,.details small{margin-right:8px}table{border-collapse:collapse;width:100%;font-size:0.9em}td,th{padding:7px;text-align:left;border-bottom:1px solid #dce4de}.barlabel{display:flex;justify-content:space-between}.track{background:#eff3ee;height:6px;margin:4px 0 9px}.track i{display:block;height:100%;background:#48845c}h2,h3{break-after:avoid}tr,.bars>div{break-inside:avoid}@page{margin:15mm}@media print{body{margin:0;padding:0;font-size:10pt}.track{print-color-adjust:exact}}';
+ const html='<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Аналитический отчёт · '+esc(farmName())+'</title><style>'+css+'</style><body><header><small>АгроСлон</small><h1>Аналитический отчёт</h1>'+subtitle+'</header>'+content.innerHTML+'</body></html>';
+ const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download='Аналитический отчёт — '+farmName()+' — '+(isAnimal()?dates[0]+' — '+dates.at(-1):'Сезон 2026')+'.html';link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+document.addEventListener('click',event=>{
+ if(event.target.closest('[data-do="analysis-download"]'))saveAnalysis();
+});
+function downloadRows(name,rows){
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+const priorDownload=download;
+download=function(type){
+ if(type==='feed'){
+  downloadRows('agroslon-feed.csv',[['Номер партии','Наименование','Склад','Остаток','Дата поступления'],...batches.map(([id,name,site,stock,date])=>[id,name,objectById(site).name,stock,date])]);
+  return;
+ }
+ priorDownload(type);
+};
+reports=function(){
+ const types=isAnimal()?['production','animal-daily','registry','feed','requests']:['costs','plant-daily','fields','requests'];
+ const dates=dateRange(detailedPeriod);
+ const reportCount=type=>reportData(type,dates).length-1;
+ return head('Отчётность','Табличные выгрузки в CSV. Отчёт с выводами и рекомендациями доступен в разделе «Аналитика».',btn('К аналитическому отчёту','go','analytics'))+
+ '<div class="stack">'+timeframeControls('report-period',detailedPeriod)+
+ '<div class="report-grid">'+types.map(type=>{
+  const [title,description]=reportDescriptions[type], snapshot=['feed','fields','registry'].includes(type);
+  return card(title,'<p class="muted">'+esc(description)+'</p><div class="bar gap-top">'+badge(reportCount(type)+' строк')+badge(snapshot?'Текущий реестр':displayRange(dates))+'</div><div class="gap-top">'+'<div class="bar">'+btn('Посмотреть','report-preview',type)+btn('Скачать CSV','report-export',type,'primary')+'</div>'+'</div>');
+ }).join('')+'</div></div>';
+};
+const oldSources=sources;
+sources=function(){
+ const available=isAnimal()?[
+ ['1С','Расходы, корма и складские документы','Ожидает настройки','По согласованному набору данных после проверки конфигурации 1С.'],
+ ['ВетИС','Ветеринарные документы и прослеживаемость','Требуется доступ','Проверяем доступные системы и полномочия хозяйства.'],
+ ['Датчики микроклимата','Температура, влажность и CO₂','Учебные показания','Для автоматического обмена нужен доступ к системе датчиков.']
+ ]:[
+ ['1С','Расходы и материалы по полям','Ожидает настройки','После проверки конфигурации и кодов участков.'],
+ ['ЕФГИС ЗСН','Границы и атрибуты участков','Требуется доступ','Сверка с реестром при подтверждённом доступе.'],
+ ['GPS / ГЛОНАСС','Работа техники','Ожидает настройки','Нужен доступ к системе мониторинга хозяйства.']
+ ];
+ available.push(['ЕЦП АПК','Государственные сервисы и отчётность','Требуется проверка','Прямой обмен зависит от официального интерфейса, формата и прав доступа.']);
+ if(!isAnimal())available.unshift(['CSV · реестр полей','Участки, культуры и состояние','Доступно','Загрузите файл по шаблону и проверьте результат в журнале.']);
+ const catalog='<div class="report-grid">'+available.map(([name,data,status,note])=>card(name,'<div class="gap-top">'+statusBadge(status)+'</div><p class="gap-top"><b>'+esc(data)+'</b></p><p class="muted">'+esc(note)+'</p>'+(name.startsWith('CSV')?btn('Перейти к загрузке','source-tab','import','link'):'') )).join('')+'</div>';
+ const importPanel=()=>{
+  const source=oldSources(), start=source.indexOf('<section class="panel form">');
+  return source.slice(start,source.indexOf('</section>',start)+10).replace('Проверить и добавить поля','Проверить файл');
+ };
+ const journal=card('Журнал загрузок',state.imports.length?table(['Файл','Записи','Время'],state.imports.map(item=>[esc(item.name),String(item.count),esc(item.time)])):empty('Загрузок для этого хозяйства пока нет.'));
+ const tabs=isAnimal()?{catalog:'Источники'}:{catalog:'Источники',import:'Загрузка CSV',journal:'Журнал загрузок'};
+ const content=sourceTab==='import'?importPanel():sourceTab==='journal'?journal:catalog;
+ return head('Интеграции','Источники, состав данных и статус подключения')+'<div class="stack">'+choices('source-tab',tabs,sourceTab)+content+'</div>';
+};
+taskCards=function(items,green=false){
+ return items.length?'<div class="taskgrid">'+items.map(t=>'<button class="task '+(green?'taskgreen':'')+'" data-do="task" data-value="'+esc(t.id)+'"><div>'+badge(t.status,t.priority==='Высокий')+'</div><h3>'+esc(t.title)+'</h3><p>'+esc(t.owner||'Без исполнителя')+'</p><small>'+esc(taskTarget(t))+' · '+shortDate(t.date)+'</small></button>').join('')+'</div>':empty('В этой подборке заявок пока нет.');
+};
+tasks=function(){
+ const list=ownTasks().filter(t=>taskFilter==='all'||(taskFilter==='unassigned'?!t.owner:taskFilter.startsWith('queue:')?(t.queue||'Диспетчерская')===taskFilter.slice(6):t.status===taskFilter));
+ return head('Задачи и заявки','Очереди, передача исполнителям и история переписки',canDiscuss()?btn('+ Новая заявка','ticket','','primary'):'')+'<div class="stack"><section class="panel"><div class="bar"><label>Показать<select id="taskFilter">'+options([['all','Все заявки'],['unassigned','Без исполнителя'],...pairs(statuses),...queues.map(q=>['queue:'+q,q])],taskFilter)+'</select></label></div></section><section class="panel">'+groupTable(['Заявка','Очередь','Исполнитель','Объект','Срок','Статус'],list.map(t=>[btn(t.title,'task',t.id,'link'),esc(t.queue||'Диспетчерская'),esc(t.owner||'Без исполнителя'),esc(taskTarget(t)),shortDate(t.date),statusBadge(t.status)]))+'</section></div>';
+};
+function modalWide(title,body){show(title,body);modal.classList.add('wide')}
+modal.addEventListener('close',()=>modal.classList.remove('wide'));
+taskForm=function(id='',field='',object=''){
+ const t=ownTasks().find(x=>x.id===id);
+ if(id&&!t)return;
+ if(!t&&!canDiscuss())return;
+ const rec=t||{title:'',field,object,queue:'Диспетчерская',owner:'',date:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Novosibirsk'}),priority:'Обычный',status:statuses[0],note:''};
+ const refs=[['','Хозяйство в целом'],...(!isAnimal()?state.fields.map(f=>['f:'+f.id,'Поле № '+f.id+' · '+f.crop]):[]),...activeObjects().map(o=>['o:'+o.id,o.name])];
+ const ref=rec.field?'f:'+rec.field:rec.object?'o:'+rec.object:'';
+ const owners=[['','Без исполнителя'],...pairs([...new Set([organization().director,...staffForMode().map(row=>row[0]),...(rec.owner?[rec.owner]:[])])])];
+ const fileField='<label>Вложение <small>PDF, PNG, JPG, CSV или TXT · до 150 КБ на файл</small><input type="file" name="attachment" accept=".pdf,.png,.jpg,.jpeg,.csv,.txt"></label>';
+ const entryView=(e,index)=>'<article class="thread-row"><div class="sectionhead"><b>'+esc(e.author)+'</b><small>'+esc(ticketDate(e.at))+'</small></div><p>'+esc(e.text)+'</p>'+(e.file?btn('Скачать '+e.file.name,'attachment',t.id+':'+index,'link'):'')+'</article>';
+ const entries=t?(t.thread||[]):[];
+ const thread=t?'<section><h3>История заявки</h3>'+(t.note&&!entries.some(e=>e.kind==='created')?'<article class="thread-row"><b>Описание</b><p>'+esc(t.note)+'</p></article>':'')+(entries.length?entries.map(entryView).join(''):empty('Сообщений пока нет.'))+(canDiscuss()?'<form class="form thread-form" id="commentForm"><input type="hidden" name="ticketId" value="'+esc(t.id)+'"><label>Сообщение<textarea name="message" maxlength="1400"></textarea></label>'+fileField+'<div><button class="primary">Отправить сообщение</button></div></form>':'')+'</section>':'';
+ const details=t&&role!=='manager'?detail([['Объект',taskTarget(t)],['Очередь',rec.queue||'Диспетчерская'],['Исполнитель',rec.owner||'Без исполнителя'],['Срок',shortDate(rec.date)],['Статус',rec.status],['Приоритет',rec.priority]]):
+ '<form class="form" id="ticketForm"><input type="hidden" name="ticketId" value="'+esc(t?.id||'')+'">'+(!t?'<label>Тема<input name="title" required maxlength="100"></label><label>Описание<textarea name="note" required maxlength="1400"></textarea></label>':'')+'<label>Объект<select name="ref">'+options(refs,ref)+'</select></label>'+(role==='manager'?'<label>Очередь<select name="queue">'+options(pairs(queues),rec.queue||'Диспетчерская')+'</select></label><label>Исполнитель<select name="owner">'+options(owners,rec.owner)+'</select></label>':'')+'<label>Срок<input type="date" name="date" required value="'+esc(rec.date)+'"></label><label>Приоритет<select name="priority">'+options(pairs(['Обычный','Высокий']),rec.priority)+'</select></label>'+(t?'<label>Статус<select name="status">'+options(pairs(statuses),rec.status)+'</select></label>':fileField)+'<div><button class="primary">'+(t?'Сохранить назначение':'Создать заявку')+'</button></div></form>';
+ modalWide(t?t.title:'Новая заявка',t?'<div class="ticket-layout">'+thread+'<aside class="panel"><h3>Параметры заявки</h3>'+details+'</aside></div>':details);
+};
+async function fileRead(file){
+ if(!file?.size)return null;
+ if(file.size>150*1024||!/\.(pdf|png|jpe?g|csv|txt)$/i.test(file.name))throw Error('Выберите PDF, PNG, JPG, CSV или TXT размером до 150 КБ.');
+ const bytes=new Uint8Array(await file.arrayBuffer());
+ let data='';
+ for(let i=0;i<bytes.length;i+=8192)data+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ return {name:file.name.slice(-150),data:btoa(data)};
+}
+function grabAttachment(value){
+ const [id,index]=value.split(':'),file=ownTasks().find(t=>t.id===id)?.thread?.[Number(index)]?.file;
+ if(!file)return;
+ const bytes=Uint8Array.from(atob(file.data),c=>c.charCodeAt(0));
+ const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'})), a=document.createElement('a');
+ a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function entry(text,kind='message',file=null){return {text,kind,file,author:who(),at:new Date().toISOString()}}
+settings=function(){
+ const org=organization();
+ const sections=Object.entries(orgSections).filter(([key])=>key!=='bank').map(([key,[title,fields]])=>'<details class="panel org-edit" '+(key===(orgSections[passportTab]&&passportTab!=='bank'?passportTab:'company')?'open':'')+'><summary>'+esc(title)+'</summary><div class="details">'+Object.entries(fields).map(([name,label])=>'<label>'+esc(label)+'<input name="'+name+'" maxlength="160" '+(['farm','region','director'].includes(name)?'required ':'')+'type="'+(['email','accounts'].includes(name)?'email':'text')+'" value="'+esc(org[name])+'"></label>').join('')+'</div></details>').join('');
+ return head('Редактирование организации',org.farm)+'<form class="stack" id="orgForm">'+sections+'<div class="bar"><button class="primary">Сохранить</button>'+btn('Отмена','go','passport')+'</div></form>';
+};
+document.addEventListener('invalid',event=>{const block=event.target.closest('.org-edit');if(block)block.open=true},true);
+document.addEventListener('submit',async event=>{
+ if(event.target.id!=='orgForm'||!canEdit()||busy)return;
+ event.preventDefault();
+ const form=event.target,values=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+ for(const key of ['farm','region','director'])if(!values[key]){form.elements[key].value='';form.elements[key].reportValidity();return}
+ (state.organizations??={})[farmMode]={...state.organizations[farmMode],...values};busy=true;
+ try{if(await save()){go('passport');announce('Карточка организации сохранена')}}finally{busy=false}
+});
+document.addEventListener('click',event=>{
+ const b=event.target.closest('[data-do]');if(!b||busy)return;
+ const {do:action,value}=b.dataset;
+ switch(action){
+ case 'mode':
+  livestockKind='all';farmMode=value;passportTab='company';sourceTab='catalog';taskFilter='all';fieldFilter='all';setDemoSession();go(role==='accountant'?'analytics':'home');break;
+ case 'role':
+  role=value;setDemoSession();go(role==='accountant'?'analytics':'profile');break;
+ case 'passport-tab':passportTab=value;render();break;
+ case 'source-tab':sourceTab=value;render();break;
+ case 'object':showObject(value);break;
+ case 'field-registry':modal.close();go('fields');break;
+ case 'ticket':taskForm('','',value);break;
+ case 'attachment':grabAttachment(value);break;
+ case 'confirm-import':void commitImport();break;
+ }
+});
+document.addEventListener('submit',async event=>{
+ const form=event.target;
+ if(!['ticketForm','commentForm'].includes(form.id)||!canDiscuss()||busy)return;
+ event.preventDefault();busy=true;
+ const values=Object.fromEntries(new FormData(form));let t=ownTasks().find(x=>x.id===values.ticketId);
+ try{
+  if(form.id==='commentForm'){
+   if(!t)return;
+   const message=values.message.trim(),file=await fileRead(values.attachment);
+   if(!message&&!file)throw Error('Напишите сообщение или добавьте вложение.');
+   (t.thread??=[]).push(entry(message,'message',file));
+  }else if(t){
+   if(!canEdit())return;
+   const [kind,id]=values.ref.split(':');
+   const next={field:kind==='f'?id:'',object:kind==='o'?id:'',queue:values.queue,owner:values.owner,date:values.date,priority:values.priority,status:values.status};
+   const changed=Object.keys(next).filter(key=>next[key]!==t[key]);
+   if(!changed.length){announce('Параметры уже актуальны');return}
+   const labels={field:'Поле',object:'Объект',queue:'Очередь',owner:'Исполнитель',date:'Срок',priority:'Приоритет',status:'Статус'};
+   (t.thread??=[]).push(entry(changed.map(key=>{
+    const value=next[key];
+    return labels[key]+': '+(key==='object'?objectById(value)?.name||'—':key==='field'&&value?'№ '+value:key==='date'?shortDate(value):value||'—');
+   }).join('\n'),'routing'));
+   Object.assign(t,next);
+  }else{
+   const title=values.title.trim(),note=values.note.trim(), file=await fileRead(values.attachment);
+   if(!title||!note)throw Error('Заполните тему и описание заявки.');
+   const [kind,id]=values.ref.split(':');
+   t={id:crypto.randomUUID(),mode:farmMode,title,note,field:kind==='f'?id:'',object:kind==='o'?id:'',queue:values.queue||'Диспетчерская',owner:values.owner||'',date:values.date,priority:values.priority,status:statuses[0],thread:[entry(note,'created',file)]};
+   state.tasks.unshift(t);
+  }
+  const saved=await save();render();
+  if(ownTasks().some(x=>x.id===t.id))taskForm(t.id);else modal.close();
+  if(saved)announce(form.id==='commentForm'?'Сообщение добавлено':'Заявка сохранена');
+ }catch(error){announce(error.message)}
+ finally{busy=false}
+});
+let stagedImport=null;
+async function commitImport(){
+ if(!canEdit()||!stagedImport||busy||isAnimal())return;
+ busy=true;
+ const {name,valid}=stagedImport;
+ stagedImport=null;
+ state.fields.push(...valid);
+ state.imports.unshift({name,count:valid.length,time:new Date().toLocaleString('ru-RU',{timeZone:'Asia/Novosibirsk'})});
+ const saved=await save();busy=false;
+ modal.close();sourceTab='journal';render();
+ if(saved)announce('Добавлено полей: '+valid.length);
+}
+function activeNavBox(nav) {
+ const current=nav?.querySelector('[aria-current="page"]');
+ return current?{x:current.offsetLeft,y:current.offsetTop,width:current.offsetWidth,height:current.offsetHeight}:null;
+}
+
+const renderCabinet=render;
+render=function(){
+ const previousNav=app.querySelector('.aside nav');
+ const previousPage=app.querySelector('.content')?.dataset.section;
+ const scrollLeft=previousNav?.scrollLeft||0;
+ const previousBox=activeNavBox(previousNav);
+ renderCabinet();
+ const content=app.querySelector('.content'), nav=app.querySelector('.aside nav');
+ if(!content||!nav)return;
+ content.dataset.section=page;
+ const changed=previousPage!==page;
+ const motion=matchMedia('(prefers-reduced-motion: no-preference)').matches;
+ if(changed&&motion)content.classList.add('section-change');
+ const box=activeNavBox(nav);
+ if(!box)return;
+ nav.scrollLeft=scrollLeft;
+ const indicator=document.createElement('span');
+ indicator.className='nav-indicator';
+ indicator.setAttribute('aria-hidden','true');
+ nav.prepend(indicator);
+ nav.classList.add('has-indicator');
+ const position=({x,y,width,height})=>({transform:'translate('+x+'px,'+y+'px)',width:width+'px',height:height+'px'});
+ Object.assign(indicator.style,position(box));
+ if(previousBox&&changed&&motion)indicator.animate([position(previousBox),position(box)],{duration:760,easing:'cubic-bezier(.22,.75,.25,1)'});
+};
+window.addEventListener('resize',()=>{
+ const nav=app.querySelector('.aside nav'), indicator=nav?.querySelector('.nav-indicator');
+ const current=activeNavBox(nav);
+ if(indicator&&current)Object.assign(indicator.style,{transform:'translate('+current.x+'px,'+current.y+'px)',width:current.width+'px',height:current.height+'px'});
+});
+
+const passportRegisters={
+ contracts:{title:'Договоры',single:'Договор',fields:{title:'Наименование',number:'Номер договора',date:'Дата заключения',partner:'Контрагент'},required:['title','number','date']},
+ bank:{title:'Банковские реквизиты',single:'Банковский счёт',fields:{bank:'Банк',account:'Номер счёта',bik:'БИК',correspondent:'Корреспондентский счёт'},required:['bank','account']},
+ persons:{title:'Контактные лица',single:'Контактное лицо',fields:{surname:'Фамилия',name:'Имя',position:'Должность',phone:'Рабочий телефон',email:'Рабочая почта'},required:['surname','name']}
+};
+function passportRows(type){
+ const stored=state.passportRegisters?.[farmMode]?.[type];
+ if(stored)return stored;
+ if(type==='bank'){
+  const org=organization();
+  return [{id:'legacy-bank',primary:true,bank:org.bank,account:org.account,bik:org.bik,correspondent:org.correspondent}];
+ }
+ return [];
+}
+function registerBody(type){
+ const schema=passportRegisters[type],rows=passportRows(type);
+ const actions='<div class="bar">'+(canEdit()?btn('Добавить','passport-add',type,'primary'):'')+'<label>Поиск<input type="search" id="passport-find" placeholder="Поиск по записям"></label></div>';
+ return actions+'<div id="passport-list">'+registerTable(type,rows)+'</div>';
+}
+function registerTable(type,rows){
+ const schema=passportRegisters[type],primary=type!=='persons';
+ return groupTable([...Object.values(schema.fields),...(primary?['Основной']:[]),...(canEdit()?['Действия']:[])],rows.map(row=>[
+ ...Object.keys(schema.fields).map(k=>esc(row[k]||'—')),
+ ...(primary?[row.primary?badge('Основной'):'—']:[]),
+ ...(canEdit()?['<div class="bar">'+btn('Изменить','passport-edit',row.id,'link')+(primary&&!row.primary?btn('Сделать основным','passport-main',row.id,'link'):'')+'</div>']:[])
+ ]));
+}
+function registerForm(type,row={}){
+ const schema=passportRegisters[type];
+ show(schema.single,'<form class="form" id="passport-record"><input type="hidden" name="recordId" value="'+esc(row.id||'')+'">'+Object.entries(schema.fields).map(([key,label])=>'<label>'+label+'<input name="'+key+'" maxlength="160" type="'+({date:'date',email:'email',phone:'tel'}[key]||'text')+'" '+(schema.required.includes(key)?'required':'')+' value="'+esc(row[key]||'')+'"></label>').join('')+'<button class="primary">Сохранить запись</button></form>');
+}
+async function saveRegister(type,rows){
+ const registers=state.passportRegisters??={};
+ (registers[farmMode]??={})[type]=rows;
+ busy=true;
+ try{if(await save()){if(modal.open)modal.close();render();announce('Изменения сохранены')}}finally{busy=false}
+}
+document.addEventListener('input',event=>{
+ if(event.target.id!=='passport-find')return;
+ const query=event.target.value.trim().toLocaleLowerCase('ru'),type=passportTab;
+ document.querySelector('#passport-list').innerHTML=registerTable(type,passportRows(type).filter(row=>Object.keys(passportRegisters[type].fields).some(k=>String(row[k]||'').toLocaleLowerCase('ru').includes(query))));
+});
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-do^="passport-"]'),type=passportTab;
+ if(!button||busy||!canEdit()||!passportRegisters[type])return;
+ const action=button.dataset.do,id=button.dataset.value,rows=passportRows(type);
+ if(action==='passport-add')registerForm(type);
+ if(action==='passport-edit')registerForm(type,rows.find(row=>row.id===id));
+ if(action==='passport-main'&&type!=='persons'&&rows.some(row=>row.id===id))void saveRegister(type,rows.map(row=>({...row,primary:row.id===id})));
+});
+document.addEventListener('submit',async event=>{
+ const type=passportTab;
+ if(event.target.id!=='passport-record'||busy||!canEdit()||!passportRegisters[type])return;
+ event.preventDefault();
+ const values=Object.fromEntries([...new FormData(event.target)].map(([k,v])=>[k,v.trim()]));
+ for(const key of passportRegisters[type].required)if(!values[key]){event.target.elements[key].value='';event.target.elements[key].reportValidity();return}
+ const id=values.recordId||crypto.randomUUID(),rows=passportRows(type);
+ delete values.recordId;
+ const row={...values,id,primary:rows.find(item=>item.id===id)?.primary??(type!=='persons'&&!rows.length)};
+ await saveRegister(type,rows.some(item=>item.id===id)?rows.map(item=>item.id===id?row:item):[...rows,row]);
+});
+
+/* Shared production dimensions, period filters and report calculations. */
+const livestockKinds = {
+ all:'Все виды', cattle:'КРС', pigs:'Свиньи', sheep:'Овцы', goats:'Козы', horses:'Лошади', poultry:'Птица', other:'Другие виды'
+};
+const animalGroups = [
+ {id:'КРС-041',kind:'cattle',name:'Молочное стадо',site:'dairy',count:148,metric:'Молоко',unit:'л',output:3280,feed:3120,cost:96400,variation:5},
+ {id:'КРС-052',kind:'cattle',name:'Молодняк на откорме',site:'cattle-yard',count:82,metric:'Привес',unit:'кг',output:71,feed:770,cost:22300,variation:9},
+ {id:'СВ-014',kind:'pigs',name:'Свиньи на откорме',site:'pigsty',count:310,metric:'Привес',unit:'кг',output:214,feed:823,cost:27820,variation:7},
+ {id:'ОВ-033',kind:'sheep',name:'Овцы на откорме',site:'sheepfold',count:176,metric:'Привес',unit:'кг',output:32,feed:246,cost:8850,variation:10},
+ {id:'КЗ-006',kind:'goats',name:'Молочные козы',site:'goathouse',count:94,metric:'Молоко',unit:'л',output:191,feed:215,cost:6960,variation:8},
+ {id:'ЛШ-005',kind:'horses',name:'Маточное поголовье',site:'stable',count:24,metric:null,unit:null,output:0,feed:239,cost:6280,variation:5},
+ {id:'ПТ-26-041',kind:'poultry',name:'Куры-несушки · партия А',site:'coop-a',count:1240,metric:'Яйца',unit:'шт.',output:1088,feed:148.8,cost:7210,variation:4},
+ {id:'ПТ-26-052',kind:'poultry',name:'Куры-несушки · партия Б',site:'coop-b',count:960,metric:'Яйца',unit:'шт.',output:792,feed:115.2,cost:5980,variation:6},
+ {id:'КЛ-009',kind:'other',name:'Кролики на откорме',site:'rabbitry',count:64,metric:'Привес',unit:'кг',output:2.9,feed:9.7,cost:390,variation:9}
+];
+const livestockSites = [
+ ['dairy','Коровник № 1','Молочное стадо','Молочный блок','148 голов','Температура, влажность, расход воды','cattle'],
+ ['cattle-yard','Корпус откорма КРС','КРС','Северная площадка','82 головы','Температура, весовая платформа','cattle'],
+ ['pigsty','Свинарник № 1','Откорм','Восточная площадка','310 голов','Температура, влажность, CO₂','pigs'],
+ ['sheepfold','Овчарня','Откорм','Южная площадка','176 голов','Температура, влажность','sheep'],
+ ['goathouse','Козовник','Молочное стадо','Южная площадка','94 головы','Температура, расход воды','goats'],
+ ['stable','Конюшня','Маточное поголовье','Западная площадка','24 головы','Температура, открытие ворот','horses'],
+ ['rabbitry','Крольчатник','Откорм','Западная площадка','64 головы','Температура, влажность','other']
+];
+const periodChoices={week:'Неделя',month:'Месяц',quarter:'Квартал'};
+const periodLength={week:7,month:30,quarter:90};
+const referenceDate='2026-11-25';
+let livestockKind='all', reportingPeriod='month', detailedPeriod='month';
+const selectedGroups=()=>animalGroups.filter(group=>livestockKind==='all'||group.kind===livestockKind);
+function addDay(date,offset){
+  const result=new Date(date+'T00:00:00Z');
+  result.setUTCDate(result.getUTCDate()+offset);
+  return result.toISOString().slice(0,10);
+}
+function dateRange(period, previous=false){
+  const days=periodLength[period], end=addDay(referenceDate, previous?-days:0);
+  return Array.from({length:days},(_,index)=>addDay(end,index-days+1));
+}
+function displayRange(dates){return shortDate(dates[0])+' — '+shortDate(dates.at(-1))}
+function number(value){return value==null?'—':num(value)}
+const fixed=value=>Math.round(value*100)/100;
+const money=value=>number(value)+' ₽';
+const divide=(a,b)=>b?a/b:null;
+function factor(date,salt){
+  const key=Number(date.replaceAll('-',''));
+  return ((key*23+salt*37)%101-50)/50;
+}
+function animalLedger(dates,groups){
+  return dates.flatMap(date=>groups.map(group=>{
+    const salt=animalGroups.indexOf(group)+1, swing=group.variation/100;
+    const count=group.count+Math.round(factor(date,salt+41)*Math.max(1,group.count*.015));
+    const output=group.metric?fixed(group.output*(1+factor(date,salt)*swing)):0;
+    return {date,group,count,output,feed:fixed(group.feed*(1+factor(date,salt+13)*.07)),cost:Math.round(group.cost*(1+factor(date,salt+27)*.11))};
+  }));
+}
+function plantLedger(dates){
+  return dates.flatMap(date=>state.fields.map((field,index)=>{
+    const cost=Number.isFinite(field.cost)?fixed(field.area*field.cost/90*(1+factor(date,index+20)*.28)):null;
+    return {date,field,cost};
+  }));
+}
+function livestockRollup(ledger){
+  const groups=new Map();
+  for(const row of ledger){
+    const item=groups.get(row.group.id)||{group:row.group,last:0,headDays:0,output:0,feed:0,cost:0};
+    item.last=row.count;item.headDays+=row.count;item.output+=row.output;item.feed+=row.feed;item.cost+=row.cost;
+    groups.set(row.group.id,item);
+  }
+  return [...groups.values()];
+}
+function cropRollup(ledger){
+  const crops=new Map(), seen=new Set();
+  for(const {field,cost} of ledger){
+    const row=crops.get(field.crop)||{label:field.crop,area:0,covered:0,cost:0,yieldArea:0,harvest:0};
+    if(!seen.has(field.id)){
+      seen.add(field.id);
+      row.area+=field.area;
+      if(cost!=null)row.covered+=field.area;
+      if(Number.isFinite(field.yieldRate)){row.yieldArea+=field.area;row.harvest+=field.area*field.yieldRate}
+    }
+    row.cost+=cost||0;
+    crops.set(field.crop,row);
+  }
+  return [...crops.values()];
+}
+function byDate(ledger, metric=row=>row.cost||0){
+ const days=new Map();
+ for(const row of ledger)days.set(row.date,(days.get(row.date)||0)+metric(row));
+ return [...days];
+}
+function trend(ledger, metric){
+ const days=byDate(ledger,metric);
+ const step=days.length<=7?1:days.length<=30?5:15, slices=[];
+ for(let i=0;i<days.length;i+=step){
+  const part=days.slice(i,i+step), start=shortDate(part[0][0]).slice(0,5), end=shortDate(part.at(-1)[0]).slice(0,5);
+  slices.push([start===end?start:start+'–'+end,sum(part,row=>row[1])]);
+ }
+ return slices;
+}
+function change(current,previous){
+ if(!previous)return 'Нет базы сравнения';
+ const value=(current-previous)/previous*100;
+ return (value>0?'+':'')+num(value)+' % к предыдущему периоду';
+}
+function timeframeControls(key,period){
+ const dates=dateRange(period);
+ return '<section class="panel form"><div class="bar"><strong>Период</strong>'+choices(key,periodChoices,period)+'</div><div class="bar"><span>'+esc(displayRange(dates))+'</span>'+badge('Учебные данные')+'</div><small>Расчёты основаны на учебных записях. Новые группы появляются в реестре, а для расчёта по ним нужны производственные данные.</small>'+(isAnimal()?'<label class="species-select">Вид животных<select id="livestockKind">'+options(Object.entries(livestockKinds),livestockKind)+'</select></label>':'')+'</section>';
+}
+const livestockFilter=()=>'<label class="species-select">Вид животных<select id="livestockKind">'+options(Object.entries(livestockKinds),livestockKind)+'</select></label>';
+function plantAnalytics(){
+ const crops=cropRollup(state.fields.map(field=>({field,cost:null})));
+ const covered=sum(crops,c=>c.yieldArea),harvest=sum(crops,c=>c.harvest);
+ const yieldColumns=['Площадь, га','Урожайность, т/га','Расчётный сбор, т'];
+ return card('Урожай хозяйства',detail([['Площадь с данными об урожайности',num(covered)+' из '+num(total())+' га'],['Расчётный сбор',covered?num(harvest)+' т':'—'],['Средневзвешенная урожайность',covered?num(harvest/covered)+' т/га':'—']])+'<small>Сбор рассчитан по площади и урожайности каждого поля. Поля без данных об урожайности исключены из расчёта сбора и среднего.</small>')+
+ chart('Расчётный сбор по культурам',crops.filter(c=>c.yieldArea>0).map(c=>[c.label,c.harvest]),'т')+
+ card('Сравнение культур',table(['Культура',...yieldColumns],crops.map(c=>[esc(c.label),num(c.area),number(divide(c.harvest,c.yieldArea)),number(c.yieldArea?c.harvest:null)])))+
+ card('Данные по полям',table(['Поле','Культура',...yieldColumns],state.fields.map(f=>[esc('№ '+f.id),esc(f.crop),num(f.area),number(f.yieldRate),number(Number.isFinite(f.yieldRate)?f.area*f.yieldRate:null)])));
+}
+function animalAnalytics(period){
+ const groups=selectedGroups(),days=animalLedger(dateRange(period),groups),rows=livestockRollup(days);
+ const previous=livestockRollup(animalLedger(dateRange(period,true),groups));
+ const metrics=new Map(groups.filter(g=>g.metric).map(g=>[g.metric,g.unit]));
+ const volume=(records,metric)=>sum(records.filter(r=>r.group.metric===metric),r=>r.output);
+ return card('Поголовье и выпуск',detail([['Голов на конец периода',num(sum(rows,r=>r.last))],['Корм за период',num(sum(rows,r=>r.feed))+' кг']]))+
+ [...metrics].map(([metric,unit])=>card(esc(metric),detail([['Объём за период',num(volume(rows,metric))+' '+unit],['Изменение объёма',change(volume(rows,metric),volume(previous,metric))]]))+chart('Динамика · '+metric,trend(days,r=>r.group.metric===metric?r.output:0),unit)).join('')+
+ card('Сводка по группам животных',table(['Группа','Поголовье','Выпуск за период','Корм, кг'],rows.map(r=>[esc(r.group.name),num(r.last),r.group.metric?num(r.output)+' '+esc(r.group.unit):'—',num(r.feed)])));
+}
+function animalReport(kind,dates){
+ const ledger=animalLedger(dates,selectedGroups()), rows=livestockRollup(ledger);
+ if(kind==='production')return [
+ ['Группа','Вид','Площадка','Голов на конец периода','Голово-дней','Продукт','Единица','Объём','Выпуск на голову в день','Корм, кг','Расходы, ₽','Себестоимость единицы, ₽'],
+ ...rows.map(r=>[r.group.name,livestockKinds[r.group.kind],objectById(r.group.site).name,r.last,r.headDays,r.group.metric,r.group.unit,r.group.metric?fixed(r.output):null,r.group.metric?fixed(divide(r.output,r.headDays)):null,fixed(r.feed),r.cost,r.group.metric?fixed(divide(r.cost,r.output)):null])];
+ return [
+ ['Дата','Группа','Вид','Площадка','Голов','Показатель','Единица','Выпуск за день','Корм, кг','Расходы, ₽'],
+ ...ledger.map(r=>[r.date,r.group.name,livestockKinds[r.group.kind],objectById(r.group.site).name,r.count,r.group.metric,r.group.unit,r.group.metric?r.output:null,r.feed,r.cost])];
+}
+function plantReport(kind,dates){
+ const ledger=plantLedger(dates);
+ if(kind==='costs')return [
+ ['Культура','Площадь, га','Площадь с учётом затрат, га','Урожайность сезона, т/га','Расходы за период, ₽','Расходы, ₽/га'],
+ ...cropRollup(ledger).map(r=>[r.label,r.area,r.covered,r.yieldArea?fixed(r.harvest/r.yieldArea):null,r.covered?fixed(r.cost):null,r.covered?fixed(r.cost/r.covered):null])];
+ return [['Дата','Поле','Культура','Подразделение','Площадь, га','Расходы, ₽'],...ledger.map(r=>[r.date,r.field.id,r.field.crop,r.field.group,r.field.area,r.cost])];
+}
+const reportDescriptions={
+ registry:['Реестр поголовья','Текущее поголовье по группам, видам и местам размещения, включая записи пользователя.'],
+ production:['Производство и себестоимость','Объём, корм, затраты на единицу, поголовье и показатели группы.'],
+ 'animal-daily':['Суточный журнал животноводства','Строка по каждой группе и дате. Выпуск, поголовье, корм и расходы.'],
+ feed:['Остатки кормов','Снимок текущих складских партий, вес, дата поступления и место хранения.'],
+ costs:['Экономика по культурам','Расходы за период, учтённые площади, сезонная урожайность и затраты на гектар.'],
+ 'plant-daily':['Суточные затраты по полям','Дата, поле, культура, подразделение, площадь и затраты за день.'],
+ fields:['Реестр полей','Снимок текущих участков с культурами, площадью и состоянием.'],
+ requests:['Реестр заявок','Заявки со сроком в выбранном периоде, очередь, статус и исполнитель.']
+};
+function reportData(type,dates){
+ const periodic=['production','animal-daily','costs','plant-daily'];
+ if(periodic.includes(type)){
+  const rows=['production','animal-daily'].includes(type)?animalReport(type,dates):plantReport(type,dates);
+  return [['Начало периода','Конец периода',...rows[0]],...rows.slice(1).map(row=>[dates[0],dates.at(-1),...row])];
+ }
+ if(type==='requests')return [
+   ['Заявка','Объект','Очередь','Исполнитель','Срок','Приоритет','Статус'],
+   ...ownTasks().filter(t=>t.date>=dates[0]&&t.date<=dates.at(-1)).map(t=>[t.title,taskTarget(t),t.queue||'Диспетчерская',t.owner,t.date,t.priority,t.status])];
+ if(type==='registry')return [
+   ['Группа','Категория','Вид','Размещение','Голов','Источник'],
+   ...livestockRegistry().map(g=>[g.name,livestockKinds[g.kind],g.species||livestockKinds[g.kind],g.site?objectById(g.site).name:g.location,g.count,g.species?'Ручная запись':'Учебная группа'])];
+ if(type==='feed')return [
+   ['Номер партии','Наименование','Склад','Остаток','Дата поступления'],
+   ...batches.map(([id,name,site,stock,date])=>[id,name,objectById(site).name,stock,date])];
+ return [['Поле','Культура','Площадь, га','Подразделение','Требует осмотра','Урожайность сезона, т/га','Учебные затраты, ₽/га'],
+   ...state.fields.map(f=>[f.id,f.crop,f.area,f.group,f.attention?'Да':'Нет',f.yieldRate,f.cost])];
+}
+function reportView(type,preview){
+ if(!reportDescriptions[type])return;
+ const dates=dateRange(detailedPeriod), rows=reportData(type,dates);
+ if(preview){
+  const caption='Показано '+Math.min(10,rows.length-1)+' из '+(rows.length-1)+' строк';
+  modalWide(reportDescriptions[type][0],'<p class="muted">'+caption+'</p>'+groupTable(rows[0],rows.slice(1,11).map(row=>row.map(cell=>esc(cell??'—'))))+'<div class="gap-top">'+btn('Скачать весь CSV','report-export',type,'primary')+'</div>');
+  return;
+ }
+ const timestamp=['feed','fields','registry'].includes(type)?'':'-'+dates[0]+'-'+dates.at(-1);
+ downloadRows('agroslon-'+type+timestamp+'.csv',rows);
+}
+document.addEventListener('change',event=>{
+ if(event.target.id==='livestockKind'&&isAnimal()){
+  livestockKind=event.target.value;
+  render();
+  document.querySelector('#livestockKind')?.focus();
+ }
+});
+document.addEventListener('click',event=>{
+ const control=event.target.closest('[data-do]');
+ if(!control||busy)return;
+ const {do:action,value}=control.dataset;
+ if(action==='analysis-period'&&periodLength[value]){
+  reportingPeriod=value;
+  detailedPeriod=value;
+  render();
+ }
+ if(action==='report-period'&&periodLength[value]){
+  detailedPeriod=value;
+  render();
+ }
+ if(action==='report-export'||action==='report-preview')reportView(value,action==='report-preview');
+});
+function registryObjects(){
+ const kindByObject={'coop-a':'poultry','coop-b':'poultry',egg:'poultry'};
+ const base=objects.map(o=>kindByObject[o.id]?{...o,kind:kindByObject[o.id]}:o);
+ return [...base,...livestockSites.map(([id,name,type,site,size,sensors,kind])=>({id,mode:'animals',name,type,site,size,status:'В работе',sensors,kind}))];
+}
+function livestockRegistry(){
+ const rows=[...animalGroups,...(state.livestockCustom||[])];
+ return rows.filter(group=>livestockKind==='all'||group.kind===livestockKind);
+}
+function addLivestockForm(){
+ show('Новая группа животных','<form id="livestockForm" class="form"><label>Категория<select name="kind">'+options(Object.entries(livestockKinds).filter(([key])=>key!=='all'),livestockKind==='all'?'cattle':livestockKind)+'</select></label><label>Вид животных<input name="species" required maxlength="50" placeholder="Например, перепела или олени"></label><label>Название группы<input name="groupName" required maxlength="75"></label><label>Размещение<input name="location" required maxlength="75"></label><label>Количество голов<input name="count" type="number" min="1" max="10000000" step="1" required></label><div><button class="primary">Сохранить группу</button></div></form>');
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-do="add-livestock"]');
+ if(button&&!busy&&isAnimal()&&canEdit())addLivestockForm();
+});
+document.addEventListener('submit',async event=>{
+ if(event.target.id!=='livestockForm'||busy||!isAnimal()||!canEdit())return;
+ event.preventDefault();
+ const values=Object.fromEntries(new FormData(event.target)),count=Number(values.count);
+ const species=values.species.trim(), name=values.groupName.trim(), location=values.location.trim();
+ if(!species||!name||!location||!Number.isInteger(count)||count<1||count>10000000||values.kind==='all'||!livestockKinds[values.kind]){
+   announce('Проверьте вид, группу, размещение и количество голов.');return;
+ }
+ busy=true;
+ (state.livestockCustom??=[]).push({id:crypto.randomUUID(),kind:values.kind,species,name,location,count});
+ const saved=await save();
+ busy=false;
+ if(saved){livestockKind=values.kind;modal.close();render();announce('Группа добавлена');}
+});
+function checkSeries(rows,dates,denominator){
+ const missing=dates.filter(date=>!rows.some(r=>r.date===date&&Number.isFinite(r.cost)&&(!isAnimal()||Number.isFinite(r.output))));
+ const cost=sum(rows,r=>r.cost||0);
+ const base=denominator??sum(rows,r=>r.output||0);
+ return {cost,base,missing,value:missing.length||base<=0?null:cost/base};
+}
+function calculateChecks(){
+ const dates=dateRange(reportingPeriod),before=dateRange(reportingPeriod,true);
+ const groups=isAnimal()?selectedGroups().filter(g=>g.metric==='Молоко'):state.fields;
+ const ledgers=[dates,before].map(days=>isAnimal()?animalLedger(days,groups):plantLedger(days));
+ return groups.map(g=>{
+  const samples=ledgers.map((ledger,i)=>checkSeries(ledger.filter(r=>(isAnimal()?r.group.id:r.field.id)===g.id),i?before:dates,isAnimal()?null:g.area));
+  const [current,previous]=samples,unit=isAnimal()?'₽/л':'₽/га';
+  const growth=previous.value>0&&current.value!=null?(current.value/previous.value-1)*100:null;
+  const subject=isAnimal()?g.name+' · '+objectById(g.site).name:g.crop+' · поле № '+g.id;
+  return {id:g.id,site:g.site,subject,current,previous,dates,before,growth,unit};
+ }).sort((a,b)=>(b.growth??Infinity)-(a.growth??Infinity));
+}
+function checkTitle(c){
+ return c.growth==null?'Проверить полноту учёта':(isAnimal()?'Затраты на литр молока':'Затраты на гектар')+' выросли на '+num(c.growth)+' %';
+}
+function checkAdvice(c){
+ if(c.growth==null)return 'Проверьте наличие расходов и исходных данных за оба периода.';
+ if(!isAnimal())return 'Сверьте расходы по полю с журналом работ за те же даты. Учитывайте этап сезона.';
+ return c.current.base<c.previous.base?'Сверьте надои группы за выбранные даты и проверьте расходы.':'Сверьте расходы по группе и объём учтённого молока.';
+}
+function reviewBlock(){
+ if(!isAnimal())return wheatSeasonReview();
+ const threshold=0, all=calculateChecks(), signals=all.filter(c=>c.growth==null||c.growth>threshold);
+ const cards=signals.map(c=>'<article class="thread-row"><small>'+esc(c.subject)+'</small><h3>'+esc(checkTitle(c))+'</h3><p>'+esc(checkAdvice(c))+'</p>'+btn('Посмотреть расчёт','review-detail',c.id,'link')+'</article>').join('');
+ return card('Что проверить',(cards||empty(all.length?'Затраты на литр за выбранный период не выросли.':'Правило по затратам на литр применяется к молочным группам.'))+'<small>Сравнение с предыдущими '+dateRange(reportingPeriod).length+' днями · учебные данные</small>');
+}
+function checkSummary(c){
+ const format=s=>s.value==null?'недостаточно данных':num(s.value)+' '+c.unit;
+ return displayRange(c.dates)+': '+format(c.current)+'. '+displayRange(c.before)+': '+format(c.previous)+'. '+checkAdvice(c);
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-do^="review-"]');
+ if(!button||busy)return;
+ const c=calculateChecks().find(item=>item.id===button.dataset.value);if(!c)return;
+ if(button.dataset.do==='review-detail'){
+  const rows=[[c.before,c.previous],[c.dates,c.current]].map(([dates,s])=>[displayRange(dates),s.missing.length?'Данные неполные':num(s.cost),num(s.base),s.value==null?'—':num(s.value),s.missing.length+' из '+dates.length]);
+  modalWide(c.subject,'<h3>'+esc(checkTitle(c))+'</h3><p class="muted gap-top">Расходы за период делятся на '+(isAnimal()?'объём молока группы.':'площадь поля.')+'</p>'+table(['Период','Расходы, ₽',isAnimal()?'Объём, л':'Площадь, га',c.unit,'Дней без данных'],rows)+'<p class="gap-top">'+esc(checkAdvice(c))+'</p>'+(canDiscuss()?btn('Создать заявку','review-ticket',c.id,'primary'):''));
+ }else if(canDiscuss()){
+  taskForm('',isAnimal()?'':c.id,isAnimal()?c.site:'');
+  const form=modal.querySelector('#ticketForm');
+  form.elements.title.value=(c.subject+' · '+checkTitle(c)).slice(0,100);
+  form.elements.note.value=checkSummary(c);
+ }
+});
+function wheatSeasonReview(){
+ const title='Пшеница · урожайность снизилась на 20%';
+ return '<section class="panel stack"><div><h2>Разбор сезона</h2><small>Учебный пример · урожай 2025 и 2026 годов · независимо от периода графиков</small></div>'+
+ '<h3>'+title+'</h3><p>С тех же 100 га собрали 320 т против 400 т год назад. Площадь посева сохранилась, а урожайность снизилась с 4 до 3,2 т/га.</p>'+
+ detail([['Недобор урожая','80 т'],['Выручка при цене 14 000 ₽/т','На 1 120 000 ₽ меньше']])+
+ '<div><h3>Что могло повлиять</h3><p>По двум итоговым сборам причину установить нельзя. Агроном может проверить три версии по записям хозяйства.</p></div>'+
+ table(['Версия','Что сверить за два сезона','Что учесть в следующем сезоне'],[
+ ['Изменилась обеспеченность влагой','Осадки и влажность почвы в одинаковые фазы развития пшеницы','Если спад совпал с дефицитом влаги, сравнить результат сортов на похожих участках и запланировать пробный посев.'],
+ ['Сдвинулись сроки работ','Даты сева и уборки по конкретным полям, готовность техники','Если просели поля с задержкой работ, заранее закрепить технику и ответственных за эти участки.'],
+ ['Часть урожая потеряна при уборке','Контрольные замеры потерь, влажность и вес зерна после очистки','Если замеры подтверждают потери, включить проверку настроек комбайна в план перед уборкой.']
+ ])+
+ '<div><h3>Как изменится прибыль</h3><p>При одинаковых полных затратах 4 800 000 ₽ и цене 14 000 ₽/т прошлый урожай дал бы 800 000 ₽ прибыли. Текущий при тех же условиях даёт убыток 320 000 ₽. Так можно оценить влияние одного фактора — объёма урожая.</p></div>'+
+ '<div><h3>По какой цене продавать</h3><p>Допущение: все 320 т пригодны для продажи. Введите свои затраты с учётом хранения и доставки, товарный объём и цену покупателя.</p></div>'+
+ '<div class="details season-inputs"><label>Полные затраты, ₽<input id="season-cost" type="number" min="0" step="any" value="4800000"></label><label>Объём к продаже, т<input id="season-tonnes" type="number" min="0.01" step="any" value="320"></label><label>Предложение покупателя, ₽/т<input id="season-price" type="number" min="0" step="any" value="14000"></label></div>'+
+ '<div id="season-result" aria-live="polite">'+seasonResult(4800000,320,14000)+'</div>'+
+ '<p>Сравните предложения покупателей для одинакового класса зерна с учётом доставки. Если рассматриваете хранение до более выгодной продажи, добавьте его стоимость в расчёт. Цена безубыточности показывает вашу нижнюю границу, а доступную цену определяют предложения покупателей.</p>'+
+ (canDiscuss()?'<div>'+btn('Поставить задачу агроному','wheat-followup','','primary')+'</div>':'')+'</section>';
+}
+function seasonResult(cost,tonnes,price){
+ if(![cost,tonnes,price].every(Number.isFinite)||cost<0||tonnes<=0||price<0)return empty('Укажите положительный объём и неотрицательные затраты и цену.');
+ const floor=Math.ceil(cost/tonnes),result=price*tonnes-cost, gap=Math.max(0,floor-price);
+ return detail([['Цена безубыточности · затраты ÷ товарные тонны',num(floor)+' ₽/т'],[result<0?'Убыток при предложенной цене':'Прибыль при предложенной цене',num(Math.abs(result))+' ₽'],['До безубыточности',gap?num(gap)+' ₽/т'+(price?' (+'+num(gap/price*100)+' %)':''):'Предложение покрывает затраты']]);
+}
+document.addEventListener('input',event=>{
+ if(!event.target.closest('.season-inputs'))return;
+ const values=['cost','tonnes','price'].map(key=>document.querySelector('#season-'+key).valueAsNumber);
+ document.querySelector('#season-result').innerHTML=seasonResult(...values);
+});
+document.addEventListener('click',event=>{
+ if(!event.target.closest('[data-do="wheat-followup"]')||!canDiscuss()||busy)return;
+ taskForm();
+ const form=modal.querySelector('#ticketForm');
+ form.elements.title.value='Разобрать снижение урожайности пшеницы';
+ form.elements.note.value='Учебный пример: 4 → 3,2 т/га на 100 га. Сопоставить осадки, сроки работ и замеры потерь. Составить план проверок на следующий сезон.';
+ if(form.elements.queue)form.elements.queue.value='Полевые работы';
+ if(form.elements.owner)form.elements.owner.value='Виктория Образцова';
+});
+
+render();
+restoreSession();
+document.addEventListener('click',event=>{
+    const toggle=event.target.closest('.mobile-menu');
+    if(toggle)toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')==='false'));
+  });
+  document.addEventListener('keydown',event=>{
+    const toggle=document.querySelector('.mobile-menu[aria-expanded=true]');
+    if(event.key==='Escape'&&toggle){toggle.setAttribute('aria-expanded','false');toggle.focus();}
+  });</script></body></html>
